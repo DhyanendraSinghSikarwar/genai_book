@@ -79,3 +79,11 @@ Chapters 16 and 17 end with design write-ups and mock interviews, not a build.
 3. `LLM-Engineering-Book/` and `production_llm/` are never edited without a clear yes.
 4. Order: 5 (pilot), then 6, 1-4, 7-17, following the study plan.
 5. Sonnet, medium effort; high only to review hard chapters.
+
+## Additions from a job post the reader shared (26 December 2026)
+| Add | Where |
+|---|---|
+| Databricks and PySpark for GenAI: data pipelines, MLflow, vector search, model serving (PySpark run locally if possible; Databricks marked NOT RUN) | 15 |
+| Azure ML: deploy and maintain a model or app | 15 |
+| Short NLP and ML interview refresher | 17 |
+| Flask next to FastAPI | 2 (done) |
