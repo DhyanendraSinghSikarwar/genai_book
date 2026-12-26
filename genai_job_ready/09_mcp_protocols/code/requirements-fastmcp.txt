@@ -1,0 +1,2 @@
+# Separate environment
+fastmcp==4.2.11

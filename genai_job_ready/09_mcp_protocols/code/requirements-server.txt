@@ -1,0 +1,5 @@
+# What the deployed server needs, and nothing else
+mcp==2.4.1
+pyjwt==2.15.1
+cryptography==51.0.1
+uvicorn==0.58.0

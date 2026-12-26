@@ -1,0 +1,2 @@
+# Separate environment
+google-adk[mcp]==2.17.1

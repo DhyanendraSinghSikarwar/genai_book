@@ -1,0 +1,9 @@
+# Tested with Python 3.13 on CPU, 2026-12-26
+mcp[cli,skills]==2.4.1
+a2a-sdk[http-server]==1.4.1
+anthropic[mcp]==2.25.0
+pytest==9.2.0
+opentelemetry-sdk==1.46.2
+# only for ex04 and ex06 (local model):
+transformers==5.27.1
+torch==2.16.0

@@ -1,0 +1,5 @@
+*
+!requirements-server.txt
+!server.py
+!http_app.py
+!shop_db.py

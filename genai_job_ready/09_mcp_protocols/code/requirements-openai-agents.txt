@@ -1,0 +1,2 @@
+# Separate environment
+openai-agents==0.30.0
