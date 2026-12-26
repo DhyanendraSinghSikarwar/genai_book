@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+service Extractor {
+  rpc Extract (ExtractRequest) returns (ExtractReply);
+  rpc ExtractStream (ExtractRequest) returns (stream Token);   // server streaming
+}
+
+message ExtractRequest { string text = 1; }
+message ExtractReply   { string json = 1; }
+message Token          { string text = 1; }

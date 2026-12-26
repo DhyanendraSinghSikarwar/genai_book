@@ -19,7 +19,7 @@ Business problem, data source, architecture, milestones, acceptance tests, metri
 ## Rules
 - Simple English; explain each new term once. Tables and bullets over long text. About 3,000 to 5,000 words per chapter.
 - Cover what jobs and interviews ask: `SKILLS.md`, `INTERVIEWS.md`, and the chapter's row in `PLAN.md`.
-- `LLM-Engineering-Book/` and `production_llm/` are read-only. Write new text; see `GAPS.md` for their errors.
+- `LLM-Engineering-Book/` and `production_llm/` are read-only (the reader's own books). You may copy or adapt content from them that is current and correct: check it first (see `GAPS.md`; verify APIs, model names and numbers, and run copied code). Write new text for anything outdated or missing. Name the reused files in the sources section. Never carry over results you did not reproduce.
 - Never invent facts, numbers, sources or results. Every number is from a run, a cited source, or labelled as an example.
 - Check library APIs and model names against official docs or the installed package.
 - Run every code block. Mark what could not run and why. Report bad or surprising results honestly; do not tune the text to look good.
@@ -32,3 +32,8 @@ Business problem, data source, architecture, milestones, acceptance tests, metri
 - No Anthropic or other paid API key: write that code, check it imports, mark it NOT RUN. Claude model IDs: `claude-opus-5-6`, `claude-sonnet-5-6`, `claude-haiku-5-5`. These reject `temperature`; thinking cannot be disabled on Opus and Sonnet 5.6; use `output_config={"effort": ...}`.
 - No cloud accounts: cloud code is NOT RUN.
 - Postgres 16 with pgvector 0.8.7 (built from source) and Docker may be available.
+
+## One book (reader request, 26 December 2026)
+- The reader wants to read only this book. A chapter must not depend on the two old books: bring the needed content in.
+- Cover every tool and technology that job posts or interviews name for the chapter's topic. Each gets: what it is, when to choose it, and a short practical example (run it, or mark NOT RUN). Add a "Tools in this chapter" table.
+- At the end, all chapters are assembled into a single `BOOK.md` with one table of contents.

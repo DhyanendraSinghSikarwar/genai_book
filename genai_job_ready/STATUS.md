@@ -9,12 +9,14 @@
 - [x] Chapter 6 evaluation, project P6, spoken version
 - [x] Separate review pass of chapter 6 (13 findings, fixed)
 - [x] Reader chose: write the whole book fresh, no stop per chapter (see WRITING_GUIDE.md)
-- [ ] Chapters 1-4
+- [ ] Chapters 1-4 (2 done and reviewed)
 - [ ] Chapters 7-9
 - [ ] Chapters 10-12
 - [ ] Chapters 13-15
 - [ ] Chapters 16-17 and capstone
+- [ ] Tool coverage check against JOBS.md, SKILLS.md, INTERVIEWS.md (add TOOLS.md); include chapters 5 and 6
 - [ ] Final consistency pass
+- [ ] Assemble single BOOK.md
 
 ## Notes for the next session
 - Working branch: claude/upbeat-keller-k9bwl4
