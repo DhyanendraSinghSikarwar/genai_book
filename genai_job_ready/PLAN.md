@@ -2,44 +2,80 @@
 
 Reader: 5 to 6 years in data science and ML, new to building GenAI in depth.
 
-`Old` = `LLM-Engineering-Book/` (O) and `production_llm/` (P). "Reuse" means copy what is still correct after checking it; "Update" means rewrite dated parts; "New" means write fresh.
+Evidence: [SKILLS.md](SKILLS.md), [JOBS.md](JOBS.md), [INTERVIEWS.md](INTERVIEWS.md), [GAPS.md](GAPS.md).
 
-## Chapters, in study order
-| # | Chapter | Main topics and variations | Old material | Work | Project |
-|---|---|---|---|---|---|
-| 1 | LLM foundations | Tokens, attention, transformers, sampling, context, KV cache, reasoning and MoE models, choosing a model | O 1.x | Reuse, update | Model comparison on cost, speed and quality |
-| 2 | LLM APIs and reliability | Streaming, structured output, tool calling, retries, rate limits, provider layer | O 2.2, 2.3; P 2, 4, 6 | Update | Reliable extraction service |
-| 3 | Prompt and context engineering | Few-shot, reasoning prompts, caching, memory, token budgets, DSPy | O 2.1; P 5, 7 | Update | Versioned prompt pipeline with tests |
-| 4 | Embeddings and search | Embedding models, BM25, dense, hybrid, late interaction, HNSW, IVF, vector databases | O 4.1; P 9 | Update | Search engine with measured recall |
-| 5 | RAG (pilot) | Naive, hybrid, rerank, query rewrite, HyDE, multi-query, parent, contextual, late chunking, RAPTOR, GraphRAG, agentic, corrective, self, adaptive, multimodal, text-to-SQL, access control, long context versus RAG | O 4.x; P 8-11, 16 | Reuse, update, new | Policy assistant with citations and permissions |
-| 6 | Evaluation | Golden sets, retrieval metrics, LLM judge and calibration, agent evals, CI, A/B tests | O 4.5, 8.1; P 18 | Update | Evaluation harness for project 5 |
-| 7 | Agents | Loop by hand, ReAct, plan and execute, reflection, state, human approval, multi-agent | O 5.x; P 13-15 | Update | Support agent with approval step |
-| 8 | Frameworks | LangGraph, LangChain v1, LlamaIndex, provider SDKs, Google ADK, no framework | O 3.x; P 14 | Update, new | Same agent built two ways |
-| 9 | MCP and agent connections | MCP 2026-07-28, agent skills, agent-to-agent, sandboxing, computer use | O 5.3; P 12 | New, update | MCP server with authorisation |
-| 10 | Fine-tuning | When to do it, data, LoRA, QLoRA, DoRA, DPO, reinforcement fine-tuning, distillation | O 6.x | Update, new | Fine-tune a small model and measure the gain |
-| 11 | Serving, cost and latency | vLLM, SGLang, quantization, batching, speculative decoding, routing, semantic cache | O 9.2; P 21, 22 | Update | Serve a model and load test it |
-| 12 | LLMOps and deployment | Tracing, OpenTelemetry, monitoring, CI/CD, Docker, Kubernetes, AWS, Azure, GCP | O 3.3, 9.x; P 19, 22-24 | Update | Deploy project 5 with dashboards |
-| 13 | Security and safety | Prompt injection, data leaks, PII, guardrails, agent permissions, red teaming | O 8.2; P 20 | Reuse, update | Attack and defend project 7 |
-| 14 | Multimodal | Vision, document extraction, speech, diffusion basics | O 7.x; P 17 | Update | Document extraction pipeline |
-| 15 | System design | 10 designs: document chat, support agent, e-commerce search, code review, text-to-SQL and more | O 10.1 | New | Design write-ups |
-| 16 | Interview and career | Question bank, coding drills, ML revision, trade-offs, resume lines | O Appendix; P 25, 26 | New | Capstone: agentic RAG, evaluated and deployed |
+## What the research changes
+- Agents (43 of 47 posts) and evaluation (39) are asked more than RAG (26).
+- Jobs are production engineering: observability, APIs, system design, security, CI/CD.
+- Cloud gets its own chapter: old books only name the services.
+- Tool calling and MCP matter; A2A is still rare (2 posts).
 
-## Each chapter contains
-1. Business problem with an example
-2. Theory, basic to advanced, with diagrams
-3. Every variation: when to use, when not to, trade-offs
-4. Production use: architecture, cost, latency, monitoring, security
-5. Tested code with pinned versions
-6. Failures and debugging
-7. Interview questions with model answers
-8. Exercises, revision sheet, a spoken version, dated sources
-9. Project: problem, data, milestones, acceptance tests, metrics, hints. No full solution; you build it.
+## Table of contents
+`L` = `LLM-Engineering-Book/`, `P` = `production_llm/`. Reuse = copy only after checking.
+
+| # | Chapter | Main topics and variations | Old material | Work |
+|---|---|---|---|---|
+| 1 | LLM foundations | Attention, tokens, sampling, context, KV cache, MoE, reasoning models, model selection | L 1.x | Reuse, update |
+| 2 | APIs, backend, reliability | FastAPI, async, streaming, structured output, tool calling, retries, rate limits, provider layer | L 2.2, 2.3; P 2, 4, 6 | Update |
+| 3 | Prompt and context engineering | Few-shot, reasoning prompts, caching, memory, token budgets, DSPy | L 2.1; P 5, 7 | Update |
+| 4 | Embeddings and search | BM25, dense, hybrid, late interaction, HNSW, IVF, vector databases, ingestion | L 4.1, 4.2; P 8, 9 | Update, fix |
+| 5 | RAG (pilot) | Naive, hybrid, rerank, rewrite, multi-query, HyDE, parent, contextual, late chunking, RAPTOR, GraphRAG, agentic, corrective, self, adaptive, multimodal, text-to-SQL, access control, long context vs RAG | L 4.x; P 8-11, 16 | Reuse, fix, new |
+| 6 | Evaluation | Golden sets, retrieval metrics, LLM judge and calibration, agent evals, CI, A/B tests | L 4.5, 8.1; P 18 | Update |
+| 7 | Agents | Loop by hand, ReAct, plan-and-execute, reflection, state, checkpoints, approval, multi-agent, memory | L 5.x; P 13-15 | Update |
+| 8 | Frameworks | LangGraph, LangChain, LlamaIndex, provider agent SDKs, ADK, no framework | L 3.x, 5.2; P 14 | Update, new |
+| 9 | MCP and agent protocols | MCP 2026-07-28, A2A, agent skills, sandboxing, computer use, agent identity | L 5.3; P 12 | Mostly new |
+| 10 | Fine-tuning | When to, data, LoRA, QLoRA, DoRA, DPO, reinforcement fine-tuning, distillation, quantization | L 6.x | Update, new |
+| 11 | Serving, cost, latency | vLLM, SGLang, batching, speculative decoding, routing, caching | L 9.2; P 21, 22 | Update |
+| 12 | LLMOps and deployment | Tracing, OpenTelemetry, prompt versions, monitoring, drift, gateways, Docker, Kubernetes, CI/CD | L 3.3, 9.x; P 19, 22-24 | Update |
+| 13 | Security and safety | Prompt injection, leaks, PII, guardrails, agent permissions, red teaming, OWASP 2026 | L 8.2; P 20 | Update |
+| 14 | Multimodal | Vision, document extraction, speech, diffusion basics | L 7.x; P 17 | Update |
+| 15 | Cloud GenAI | AWS Bedrock, Azure and Google equivalents, choosing, cost, IAM | none | New |
+| 16 | System design | Method plus 10 or more worked designs | L 10.1; P 26 | New |
+| 17 | Interview and career | Question bank, coding drills, ML revision, trade-offs, resume, portfolio | L Appendix; P 25 | Update, new |
+
+Every chapter follows the 10-part template: business problem, theory, steps, variations, production, pinned code, failures, interview answers, exercises and revision sheet, dated sources. Plus a spoken version.
+
+## Study plan
+Assumes about 10 hours a week (change it to your number). Weeks are estimates.
+
+| Phase | Chapters | Weeks | You can then |
+|---|---|---|---|
+| A. Core product | 5, 6 | 1-5 | Build and measure a RAG system |
+| B. Foundations | 1-4 | 6-9 | Explain what is under it |
+| C. Agents | 7-9 | 10-13 | Build safe, tool-using agents |
+| D. Production | 11-13, 15 | 14-18 | Deploy, secure and control cost |
+| E. Model and media | 10, 14 | 19-21 | Decide on and run fine-tuning |
+| F. Interview | 16, 17, capstone | 22-25 | Interview and show a portfolio |
+
+Interview soon? Do 5, 6, 7, 2, 12, 13, 16 first.
+
+## Projects (you build them)
+Data licences are checked when each project is written.
+
+| # | After chapter | Project | Data |
+|---|---|---|---|
+| P1 | 1 | Compare models on quality, cost, speed | Your own 50-item task set |
+| P2 | 2 | Reliable extraction API | SROIE receipts |
+| P3 | 3 | Versioned prompt pipeline with tests | Bitext customer support set |
+| P4 | 4 | Search engine with measured recall | BEIR SciFact |
+| P5 | 5 | Policy assistant with citations and permissions | Public RBI circulars, made-up user roles |
+| P6 | 6 | Evaluation harness with CI gate | P5 plus your golden set |
+| P7 | 7 | Support agent with approval step | Synthetic orders database |
+| P8 | 8 | Same agent in two ways: plain Python and LangGraph | P7 |
+| P9 | 9 | MCP server with authorisation | P7 database |
+| P10 | 10 | Fine-tune a small model, measure the gain | Public classification set |
+| P11 | 11 | Serve a model and load test it | Open-weight model, rented or free GPU |
+| P12 | 12 | Deploy P5 with traces and dashboards | P5 |
+| P13 | 13 | Attack and defend P7 | Your own injection tests |
+| P14 | 14 | Document extraction pipeline | FUNSD forms |
+| P15 | 15 | P5 on one managed cloud, compare cost | P5 |
+| C | end | Capstone: agentic RAG, evaluated, secured, deployed | Your choice of domain |
+
+Chapters 16 and 17 end with design write-ups and mock interviews, not a build.
 
 ## How the work runs
-1. Per chapter: research current posts, questions and docs; check the old material; write a chapter plan; write; run the code; review.
-2. After each chapter, STOP and ask before the next. Continue without asking only if the reader has clearly said to complete the book.
-3. Never edit or delete existing files without permission.
-4. Order of writing: chapter 5 first as the pilot, then 1 to 4, then 6 onward.
-
-## Token use
-One chapter per session, medium effort, high only for review of hard chapters. `STATUS.md` lets a new session resume.
+1. Per chapter: research, check old books, chapter plan, theory, practicals, project, separate review pass.
+2. Stop after each chapter and ask.
+3. `LLM-Engineering-Book/` and `production_llm/` are never edited without a clear yes.
+4. Order: 5 (pilot), then 6, 1-4, 7-17, following the study plan.
+5. Sonnet, medium effort; high only to review hard chapters.
