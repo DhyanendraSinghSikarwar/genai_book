@@ -1,0 +1,28 @@
+# Copy to .github/workflows/eval.yml. NOT RUN while writing this book.
+name: eval
+on: pull_request
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r genai_job_ready/06_evaluation/code/requirements.txt
+      - run: pytest -q
+        working-directory: genai_job_ready/06_evaluation/code
+  full:
+    needs: fast
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r genai_job_ready/06_evaluation/code/requirements.txt
+      # The baseline comes from the target branch, so a pull request cannot lower its own bar.
+      # Also require code-owner review for the cases, the gate and this file.
+      - run: git show "origin/${{ github.base_ref }}:genai_job_ready/06_evaluation/code/baseline.json" > /tmp/baseline.json
+      - run: python run_suite.py current.json && python ex07_regression.py /tmp/baseline.json current.json
+        working-directory: genai_job_ready/06_evaluation/code

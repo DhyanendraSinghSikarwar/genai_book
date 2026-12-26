@@ -1,0 +1,5 @@
+# Tested with Python 3.13 on CPU, 2026-12-26
+-r ../../05_rag/code/requirements.txt
+scikit-learn==1.10.0
+scipy==1.18.1
+pytest==9.2.0
