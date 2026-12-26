@@ -1,0 +1,32 @@
+[{
+  "id": "ch8OrderAgent01",
+  "name": "order status agent",
+  "active": false,
+  "settings": {"executionOrder": "v1"},
+  "nodes": [
+    {"id": "1", "name": "Start", "type": "n8n-nodes-base.manualTrigger", "typeVersion": 1,
+     "position": [0, 0], "parameters": {}},
+    {"id": "2", "name": "Agent", "type": "@n8n/n8n-nodes-langchain.agent", "typeVersion": 3.1,
+     "position": [260, 0],
+     "parameters": {"promptType": "define", "text": "What is the status of order A-1001?",
+                    "options": {"systemMessage": "You are a support agent. Look up the order first.",
+                                "maxIterations": 4}}},
+    {"id": "3", "name": "Model", "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi", "typeVersion": 1.3,
+     "position": [200, 220],
+     "parameters": {"model": {"__rl": true, "mode": "id", "value": "shop-model"},
+                    "responsesApiEnabled": false, "options": {}},
+     "credentials": {"openAiApi": {"id": "ch8FakeCred0001", "name": "local model"}}},
+    {"id": "4", "name": "get_order", "type": "@n8n/n8n-nodes-langchain.toolCode", "typeVersion": 1.3,
+     "position": [380, 220],
+     "parameters": {
+       "description": "Look up one order by its id.",
+       "jsCode": "return JSON.stringify({id: 'A-1001', total: 1299, status: 'delivered', note: 'reported damaged'});",
+       "specifyInputSchema": true, "schemaType": "fromJson",
+       "jsonSchemaExample": "{\"order_id\": \"A-1001\"}"}}
+  ],
+  "connections": {
+    "Start": {"main": [[{"node": "Agent", "type": "main", "index": 0}]]},
+    "Model": {"ai_languageModel": [[{"node": "Agent", "type": "ai_languageModel", "index": 0}]]},
+    "get_order": {"ai_tool": [[{"node": "Agent", "type": "ai_tool", "index": 0}]]}
+  }
+}]

@@ -85,6 +85,6 @@ Chapters 16 and 17 end with design write-ups and mock interviews, not a build.
 |---|---|
 | Databricks and PySpark for GenAI: data pipelines, MLflow, vector search, model serving (PySpark run locally if possible; Databricks marked NOT RUN) | 15 |
 | Azure ML: deploy and maintain a model or app | 15 |
-| AWS in full, same depth as Azure: Bedrock (models, Knowledge Bases, Agents, Guardrails), SageMaker, Lambda, ECS/EKS, S3, OpenSearch, IAM, monitoring and cost (NOT RUN without an account) | 15 |
+| AWS in full, same depth as Azure: Bedrock (models, Knowledge Bases, AgentCore, Guardrails; check current status of the older Bedrock Agents, see chapter 8), SageMaker, Lambda, ECS/EKS, S3, OpenSearch, IAM, monitoring and cost (NOT RUN without an account) | 15 |
 | Short NLP and ML interview refresher | 17 |
 | Flask next to FastAPI | 2 (done) |

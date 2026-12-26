@@ -1,0 +1,2 @@
+# Separate environment: Semantic Kernel needs an older mcp than the other SDKs.
+semantic-kernel==1.48.0

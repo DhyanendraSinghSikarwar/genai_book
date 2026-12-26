@@ -1,0 +1,2 @@
+# Separate environment: CrewAI pins older versions of shared libraries (openai, mcp).
+crewai==1.15.54
