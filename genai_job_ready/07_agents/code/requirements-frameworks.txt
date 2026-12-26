@@ -1,0 +1,9 @@
+# Separate environment. Tested 2026-12-26 with Python 3.13 (tool_frameworks.py, tool_mem0.py)
+openai-agents==0.30.0
+pydantic-ai-slim==2.84.0
+google-adk==2.17.1
+langgraph==1.3.6
+langgraph-supervisor==0.0.31
+langgraph-swarm==0.1.0
+mem0ai==2.2.1
+# tool_mem0.py also needs sentence-transformers==6.3.0 and torch (see ../../05_rag/code/requirements.txt)

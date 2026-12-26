@@ -1,0 +1,6 @@
+# AutoGen is archived (no security fixes): install it only to study or migrate old code.
+# Separate environment. Tested 2026-12-26 with Python 3.13 (tool_crew_autogen.py)
+crewai==1.15.54
+autogen-agentchat==0.7.5
+autogen-core==0.7.5
+agent-framework-core==1.29.0

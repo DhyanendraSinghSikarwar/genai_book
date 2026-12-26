@@ -1,0 +1,9 @@
+# NOT RUN here (no Docker daemon). A safer place for model-written code than a subprocess.
+# docker build -t agent-sandbox -f Dockerfile.sandbox .
+# docker run --rm -i --network none --read-only --tmpfs /tmp --cap-drop ALL \
+#   --security-opt no-new-privileges --pids-limit 64 --memory 512m --cpus 1 --ulimit cpu=5 \
+#   --name run1 agent-sandbox < snippet.py
+# --ulimit cpu stops busy loops, not sleeping code: also give a time limit and `docker kill run1`.
+FROM python:3.13-slim
+USER 65534
+ENTRYPOINT ["python", "-I", "-B", "-"]
