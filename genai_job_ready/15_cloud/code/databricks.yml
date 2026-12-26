@@ -1,0 +1,27 @@
+# Declarative Automation Bundle (formerly Databricks Asset Bundles). NOT DEPLOYED.
+# Deploy with: databricks bundle validate, then databricks bundle deploy -t dev
+bundle:
+  name: policy_assistant
+
+resources:
+  jobs:
+    rag_index:
+      name: rag-index-${bundle.target}
+      tasks:
+        - task_key: build_chunks
+          environment_key: default          # serverless compute needs an environment
+          spark_python_task:
+            # ex11 starts a LOCAL Spark. Before deploying, change it to use the cluster's
+            # `spark` session and to read and write Unity Catalog tables.
+            python_file: ./ex11_spark_pipeline.py
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-1111111111111111.11.azuredatabricks.net

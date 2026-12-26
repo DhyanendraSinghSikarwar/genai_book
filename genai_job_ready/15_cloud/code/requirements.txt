@@ -1,0 +1,24 @@
+# Tested with Python 3.13.18 and Java 21 on Linux, 26 December 2026
+boto3==1.45.8
+botocore==1.45.8
+opensearch-py==3.2.0
+openai==3.76.1
+azure-identity==1.27.1
+azure-ai-projects==2.12.1
+azure-ai-ml==1.36.0
+azure-search-documents==12.1.0
+google-genai==3.12.0
+databricks-sdk==0.180.0
+databricks-ai-search==0.85
+mlflow==3.19.0
+pyspark==4.2.1
+delta-spark==4.5.0
+pandas==3.1.2
+pyarrow==26.0.1
+numpy==2.5.5
+pytest==9.2.0
+httpx==0.29.0
+httpx2==2.18.2
+PyYAML==6.0.5
+requests==2.34.2
+starlette==1.11.2
