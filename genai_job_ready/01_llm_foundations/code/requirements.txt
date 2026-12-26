@@ -1,0 +1,12 @@
+# Tested with Python 3.13 on CPU, 2026-12-26
+torch==2.16.0
+transformers==5.27.1
+tokenizers==0.23.3
+sentence-transformers==6.3.0
+numpy==2.5.5
+huggingface_hub==2.8.0
+sentencepiece==0.2.3
+# Only for ex10_providers.py (imported, never run against a service)
+anthropic==2.25.0
+openai==3.76.1
+google-genai==3.12.0
