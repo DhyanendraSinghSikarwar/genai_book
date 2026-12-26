@@ -1,0 +1,11 @@
+# Tested with Python 3.13 on CPU, 2026-12-26
+anthropic==2.25.0
+sentence-transformers==6.3.0
+transformers==5.27.1
+torch==2.16.0
+numpy==2.5.5
+rank-bm25==0.2.2
+networkx==3.7
+psycopg[binary]==3.3.11
+pgvector==0.5.1
+# Server side: PostgreSQL 16 with the pgvector extension 0.8.0 or newer (tested 0.8.7)
