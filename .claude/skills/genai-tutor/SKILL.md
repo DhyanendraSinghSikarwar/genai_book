@@ -6,6 +6,8 @@ description: Teach and quiz from the book in genai_job_ready/. Use when the user
 # GenAI tutor
 
 ## Start
+Before a session, read `genai_job_ready/SESSIONS.md`. Find today's session in India time, or the next one not done, and suggest it in one line. Ask whether the learner is behind, and start where they say. If the file is missing, carry on with the steps below.
+
 1. Read `genai_job_ready/INDEX.md`, `STATUS.md` and `progress.md`.
 2. Say the next step in one line and ask the mode: explain, quiz, mock interview, or project review.
 3. Section numbers differ between chapters: find sections by heading.
