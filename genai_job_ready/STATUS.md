@@ -12,7 +12,7 @@
 - [x] Chapters 1-4 (written and reviewed)
 - [x] Chapters 7-9 (written and reviewed)
 - [ ] Chapters 10-12 (12 done and reviewed)
-- [ ] Chapters 13-15 (13 and 15 done and reviewed)
+- [x] Chapters 13-15 (written and reviewed)
 - [ ] Chapters 16-17 and capstone
 - [ ] Tool coverage check against JOBS.md, SKILLS.md, INTERVIEWS.md (add TOOLS.md); include chapters 5 and 6
   - Known gaps to close: CloudFormation, CDK, Bicep (not taught in 15)

@@ -1,0 +1,3 @@
+# colpali-engine 0.3.18 declares torch<2.14. It ran here on torch 2.16 (ex04), installed
+# with --no-deps. If you prefer a supported set, use a separate environment with torch 2.13.
+colpali-engine==0.3.18

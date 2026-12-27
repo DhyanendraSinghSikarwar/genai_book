@@ -1,0 +1,8 @@
+# Separate environment for ex10_semantic_turn.py and cloud/voice_frameworks.py.
+pipecat-ai==1.19.0
+livekit-agents==1.9.7
+livekit-plugins-openai==1.9.7
+livekit-plugins-silero==1.9.7
+numpy==2.5.5
+onnxruntime==1.32.0
+openai==3.76.1

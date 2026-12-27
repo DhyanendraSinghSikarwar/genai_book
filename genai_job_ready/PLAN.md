@@ -67,7 +67,7 @@ Data licences are checked when each project is written.
 | P11 | 11 | Serve a model and load test it | Open-weight model, rented or free GPU |
 | P12 | 12 | Deploy P5 with traces and dashboards | P5 |
 | P13 | 13 | Attack and defend P7 | Your own injection tests |
-| P14 | 14 | Document extraction pipeline | FUNSD forms |
+| P14 | 14 | Document extraction pipeline | CORD v2 receipts (CC BY 4.0) |
 | P15 | 15 | P5 on one managed cloud, compare cost | P5 |
 | C | end | Capstone: agentic RAG, evaluated, secured, deployed | Your choice of domain |
 

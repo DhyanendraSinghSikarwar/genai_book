@@ -1,0 +1,35 @@
+# Main environment. Versions used for the results in chapter.md (Python 3.13).
+# torch 2.16.0 ran on CPU. Install the CPU build for your platform from pytorch.org.
+torch==2.16.0
+torchvision==0.29.2
+transformers==5.27.1
+sentence-transformers==6.3.0
+huggingface_hub==2.8.0
+safetensors==0.8.0
+accelerate==1.16.0
+numpy==2.5.5
+scipy==1.18.1
+pillow==13.0.0
+# documents
+docling==2.159.2
+rapidocr==3.10.1
+onnxruntime==1.32.0
+pytesseract==0.3.13
+pypdfium2==5.16.0
+reportlab==5.2.0
+# retrieval over page images: see requirements-colpali.txt
+peft==0.20.0
+# audio. av 19 broke faster-whisper 1.2.1 ("metadata_errors"), so av is pinned.
+faster-whisper==1.2.1
+av==16.1.0
+piper-tts==1.9.2
+# image generation
+diffusers==0.43.0
+# cloud and API clients (the calls are NOT RUN)
+anthropic==2.25.0
+boto3==1.45.8
+azure-ai-documentintelligence==1.0.2
+google-cloud-documentai==3.17.0
+openai==3.76.1
+google-genai==3.12.0
+# system packages: tesseract-ocr 5.3.4, espeak-ng 1.51, fonts-dejavu
