@@ -1,0 +1,3 @@
+# Separate environment: these have their own large dependency trees. Python 3.11-3.13.
+nemoguardrails==0.25.0
+guardrails-ai==0.11.0        # never 0.10.1 (malicious release, May 2026)

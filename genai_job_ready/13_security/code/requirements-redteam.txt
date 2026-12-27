@@ -1,0 +1,3 @@
+# Red-team tools, each in its own environment (their dependencies conflict).
+garak==0.18.0
+pyrit==1.2.1

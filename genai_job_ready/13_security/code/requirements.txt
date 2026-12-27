@@ -1,0 +1,18 @@
+# Tested with Python 3.13 on CPU, Linux, 2026-12-26
+torch==2.16.0
+transformers==5.27.1
+presidio-analyzer==2.2.366
+presidio-anonymizer==2.2.366
+# spaCy model, installed from its GitHub release:
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+nh3==0.3.8
+cedarpy==4.12.3
+picklescan==1.0.5
+safetensors==0.8.0
+pip-audit==2.10.1
+cyclonedx-bom==9.0.2
+pytest==9.2.0
+# cloud_guardrails.py (request shapes only)
+boto3==1.45.8
+google-cloud-modelarmor==0.7.5
+# anthropic==2.25.0   # only for models.claude, NOT RUN
