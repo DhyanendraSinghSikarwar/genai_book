@@ -1,0 +1,35 @@
+# Thresholds are examples. Set yours from your own normal traffic.
+groups:
+  - name: policy-assistant
+    rules:
+      - alert: HighErrorRate
+        expr: |
+          sum by (release) (rate(app_requests_total{outcome="error"}[5m]))
+            / sum by (release) (rate(app_requests_total[5m])) > 0.05
+          and sum by (release) (rate(app_requests_total[5m])) > 0.1
+        for: 1m
+        labels: {severity: page}
+        annotations: {summary: "Over 5% of requests fail", runbook: "roll back or switch provider"}
+      - alert: SlowP95
+        expr: |
+          histogram_quantile(0.95, sum by (le, release) (rate(app_request_duration_seconds_bucket[5m]))) > 0.25
+        for: 1m
+        labels: {severity: ticket}
+        annotations: {summary: "p95 latency above target"}
+      - alert: LowCitedAnswerRate
+        expr: |
+          sum by (release) (rate(app_requests_total{outcome=~"refused|uncited"}[30m]))
+            / sum by (release) (rate(app_requests_total[30m])) > 0.4
+        for: 10m
+        labels: {severity: ticket}
+        annotations: {summary: "Many answers refused or without citation"}
+      - alert: SpendTooFast
+        expr: sum(rate(app_cost_usd_total[15m])) * 86400 > 50
+        for: 5m
+        labels: {severity: page}
+        annotations: {summary: "At this rate the day costs more than 50 USD"}
+      - alert: ServiceDown
+        expr: up{job="policy-assistant"} == 0
+        for: 1m
+        labels: {severity: page}
+        annotations: {summary: "Service cannot be scraped"}

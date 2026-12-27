@@ -1,0 +1,46 @@
+# docker compose -f stack/docker-compose.yml up -d --build
+name: llmops
+services:
+  app:
+    build: {context: .., dockerfile: Dockerfile}
+    image: policy-assistant:local
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT: ${CAPTURE_CONTENT:-NO_CONTENT}
+      USER_HASH_SALT: ${USER_HASH_SALT:-local-demo-only}
+    volumes: [../app/releases:/srv/app/releases:ro]
+    ports: ["127.0.0.1:8012:8000"]
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.167.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes: [./otel-collector.yaml:/etc/otelcol/config.yaml:ro]
+    ports: ["127.0.0.1:14318:4318"]
+  phoenix:
+    image: arizephoenix/phoenix:23.3.0
+    # Phoenix asks for a token by default when not on localhost. Off for this local demo only.
+    environment: {PHOENIX_ENABLE_AUTH: "false"}
+    ports: ["127.0.0.1:6012:6006"]
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports: ["127.0.0.1:9012:9090"]
+  alertmanager:
+    image: prom/alertmanager:v0.35.1
+    volumes: [./alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro]
+    ports: ["127.0.0.1:9112:9093"]
+  alert-receiver:
+    image: python:3.13-slim
+    command: ["python", "-B", "/ops/alert_receiver.py", "5001"]
+    volumes: [../ops:/ops:ro]
+  grafana:
+    image: grafana/grafana:13.4.1
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"        # local demo only
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-local-demo-only}
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3012:3000"]

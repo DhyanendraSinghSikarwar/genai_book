@@ -1,0 +1,20 @@
+# Argo Rollouts canary (automated steps). NOT RUN: it needs the Argo Rollouts controller.
+# workloadRef reuses the pod template of the Deployment in app.yaml (probes, secret, volumes).
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata: {name: policy-assistant, namespace: llmops}
+spec:
+  replicas: 10
+  selector: {matchLabels: {app: policy-assistant, track: stable}}
+  workloadRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: policy-assistant
+    scaleDown: onsuccess       # the old Deployment pods go once the Rollout is healthy
+  strategy:
+    canary:
+      steps:
+        - setWeight: 10
+        - pause: {duration: 10m}     # watch error rate, latency, cost, cited-answer rate
+        - setWeight: 50
+        - pause: {}                  # wait for a person

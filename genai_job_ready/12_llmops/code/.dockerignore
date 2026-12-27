@@ -1,0 +1,6 @@
+*
+!requirements-runtime.txt
+!app
+**/__pycache__
+**/.env
+**/*.db

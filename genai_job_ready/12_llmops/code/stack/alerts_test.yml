@@ -1,0 +1,18 @@
+# promtool test rules alerts_test.yml
+rule_files: [alerts.yml]
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'app_requests_total{release="bad",outcome="answered"}'
+        values: '0+90x10'
+      - series: 'app_requests_total{release="bad",outcome="error"}'
+        values: '0+30x10'
+      - series: 'app_requests_total{release="quiet",outcome="error"}'
+        values: '0+1x10'
+    alert_rule_test:
+      - eval_time: 8m
+        alertname: HighErrorRate
+        exp_alerts:          # "quiet" fails 100% but has too little traffic to page anyone
+          - exp_labels: {severity: page, release: bad}
+            exp_annotations: {summary: "Over 5% of requests fail", runbook: "roll back or switch provider"}

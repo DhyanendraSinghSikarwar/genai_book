@@ -1,0 +1,19 @@
+# Copy to .gitlab-ci.yml. Parsed as YAML only; NOT RUN on GitLab.
+stages: [test, build]
+variables: {DIR: genai_job_ready/12_llmops/code}
+test:
+  stage: test
+  image: python:3.13-slim
+  script:
+    - cd "$DIR"
+    - pip install -r requirements.txt
+    - pytest -q
+build:
+  stage: build
+  image: docker:29
+  services: [docker:29-dind]
+  rules: [{if: '$CI_COMMIT_BRANCH == "main"'}]
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
+    - docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA" "$DIR"
+    - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA"

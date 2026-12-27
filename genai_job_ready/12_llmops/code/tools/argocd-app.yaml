@@ -1,0 +1,13 @@
+# Argo CD: keep the cluster equal to the Helm chart in Git. NOT RUN (no Argo CD installed).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: {name: policy-assistant, namespace: argocd}
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/YOUR-ORG/YOUR-REPO.git
+    targetRevision: main
+    path: genai_job_ready/12_llmops/code/helm/policy-assistant
+  destination: {server: "https://kubernetes.default.svc", namespace: llmops}
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}   # manual changes in the cluster are undone

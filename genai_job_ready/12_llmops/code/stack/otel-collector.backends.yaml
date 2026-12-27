@@ -1,0 +1,24 @@
+# Added on top of otel-collector.yaml to copy the same traces to Langfuse as well.
+processors:
+  # Langfuse 4.105 reads any gen_ai.prompt.* attribute as old-style prompt TEXT, so the standard
+  # prompt name and version replaced the input and output in its UI. Rename them for this backend.
+  transform/langfuse:
+    error_mode: ignore
+    trace_statements:
+      - set(span.attributes["app.prompt.name"], span.attributes["gen_ai.prompt.name"]) where span.attributes["gen_ai.prompt.name"] != nil
+      - set(span.attributes["app.prompt.version"], span.attributes["gen_ai.prompt.version"]) where span.attributes["gen_ai.prompt.version"] != nil
+      - delete_key(span.attributes, "gen_ai.prompt.name")
+      - delete_key(span.attributes, "gen_ai.prompt.version")
+exporters:
+  otlp_http/langfuse:
+    endpoint: http://langfuse-web:3000/api/public/otel
+    headers:
+      Authorization: "Basic ${env:LANGFUSE_AUTH}"   # base64 of public_key:secret_key
+      x-langfuse-ingestion-version: "4"
+    sending_queue: {batch: {flush_timeout: 2s}}
+service:
+  pipelines:
+    traces/langfuse:
+      receivers: [otlp]
+      processors: [memory_limiter, tail_sampling, redaction, transform/langfuse]
+      exporters: [otlp_http/langfuse]

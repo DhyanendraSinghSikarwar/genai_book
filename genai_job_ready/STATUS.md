@@ -11,7 +11,7 @@
 - [x] Reader chose: write the whole book fresh, no stop per chapter (see WRITING_GUIDE.md)
 - [ ] Chapters 1-4 (1, 2, 3 done and reviewed)
 - [x] Chapters 7-9 (written and reviewed)
-- [ ] Chapters 10-12
+- [ ] Chapters 10-12 (12 done and reviewed)
 - [ ] Chapters 13-15 (15 done and reviewed)
 - [ ] Chapters 16-17 and capstone
 - [ ] Tool coverage check against JOBS.md, SKILLS.md, INTERVIEWS.md (add TOOLS.md); include chapters 5 and 6

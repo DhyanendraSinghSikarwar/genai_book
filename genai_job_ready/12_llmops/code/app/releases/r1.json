@@ -1,0 +1,17 @@
+{
+  "release": "r1",
+  "provider": "fake",
+  "model": "fake-1",
+  "params": {
+    "max_tokens": 120
+  },
+  "prompt": {
+    "name": "policy_answer",
+    "version": "v1",
+    "sha": "f6b9f67a4a13"
+  },
+  "index": {
+    "version": "c87735971289",
+    "top_k": 2
+  }
+}

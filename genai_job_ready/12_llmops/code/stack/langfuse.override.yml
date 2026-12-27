@@ -1,0 +1,11 @@
+# Used with Langfuse's own docker-compose.yml (not copied here; it changes often). See README.md.
+# Moves ports that often clash, and joins the network of our stack so the collector can reach it.
+services:
+  langfuse-web: {ports: !override ["127.0.0.1:3112:3000"]}
+  langfuse-worker: {ports: !reset []}
+  postgres: {ports: !reset []}
+  redis: {ports: !reset []}
+  clickhouse: {ports: !reset []}
+  minio: {ports: !override ["127.0.0.1:9190:9000"]}
+networks:
+  default: {name: llmops_default, external: true}

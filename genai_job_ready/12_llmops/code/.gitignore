@@ -1,0 +1,8 @@
+__pycache__/
+*.db
+*.db-*
+mlruns/
+mlartifacts/
+.pytest_cache/
+app/releases/history.log
+stack/.env

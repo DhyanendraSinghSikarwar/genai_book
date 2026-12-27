@@ -1,0 +1,9 @@
+# What the running service needs. Tested with Python 3.13, 2026-12-26
+fastapi==0.168.5
+uvicorn==0.58.0
+httpx==0.29.0
+pydantic==2.14.4
+opentelemetry-api==1.46.2
+opentelemetry-sdk==1.46.2
+opentelemetry-exporter-otlp-proto-http==1.46.2
+prometheus-client==0.27.0

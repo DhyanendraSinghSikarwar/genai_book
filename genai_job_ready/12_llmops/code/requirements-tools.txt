@@ -1,0 +1,6 @@
+# Optional tools for the ex_*.py examples. Install Phoenix in its own environment (conflicting pins).
+-r requirements.txt
+mlflow==3.19.0
+langfuse==5.3.0
+langsmith==0.18.3
+anthropic==2.25.0

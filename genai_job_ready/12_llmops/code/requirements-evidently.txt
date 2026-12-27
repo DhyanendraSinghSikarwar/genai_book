@@ -1,0 +1,6 @@
+# Separate environment. Evidently 0.7.23 failed to import with pandas 3.x.
+evidently==0.7.23
+pandas==2.3.3
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0

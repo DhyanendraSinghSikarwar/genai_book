@@ -1,0 +1,9 @@
+# One file per environment overrides these: values-staging.yaml, values-prod.yaml
+image: {repository: policy-assistant, tag: local}
+replicas: 2
+captureContent: NO_CONTENT
+otlpEndpoint: ""
+saltSecret: app-secrets
+resources:
+  requests: {cpu: 100m, memory: 128Mi}
+  limits: {memory: 256Mi}

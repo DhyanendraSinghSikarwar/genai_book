@@ -1,0 +1,29 @@
+receivers:
+  otlp:
+    protocols:
+      grpc: {endpoint: 0.0.0.0:4317}
+      http: {endpoint: 0.0.0.0:4318}
+processors:
+  memory_limiter: {check_interval: 1s, limit_mib: 400}
+  # Second line of defence: mask e-mail addresses even if a service forgets to.
+  redaction:
+    allow_all_keys: true
+    blocked_values: ['[\w.+-]+@[\w-]+\.[\w.-]+']
+  # Decide after the whole trace arrives: keep every error and slow trace, sample the rest.
+  # With several collectors, all spans of a trace must reach the same one.
+  tail_sampling:
+    decision_wait: 5s
+    policies:
+      - {name: errors, type: status_code, status_code: {status_codes: [ERROR]}}
+      - {name: slow, type: latency, latency: {threshold_ms: 2000}}
+      - {name: the-rest, type: probabilistic, probabilistic: {sampling_percentage: 100}}
+exporters:
+  otlp_http/phoenix:
+    endpoint: http://phoenix:6006
+    sending_queue: {batch: {flush_timeout: 2s}}
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, tail_sampling, redaction]
+      exporters: [otlp_http/phoenix]

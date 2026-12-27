@@ -1,0 +1,5 @@
+# Service plus tests and ops scripts
+-r requirements-runtime.txt
+scipy==1.18.1
+scikit-learn==1.10.0
+pytest==9.2.0

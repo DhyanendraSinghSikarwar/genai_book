@@ -1,0 +1,8 @@
+{
+  "stable": "r1",
+  "previous": "r1",
+  "canary": null,
+  "canary_percent": 0,
+  "shadow": null,
+  "kill_switch": false
+}

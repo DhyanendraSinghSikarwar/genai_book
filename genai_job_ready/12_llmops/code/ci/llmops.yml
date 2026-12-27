@@ -1,0 +1,68 @@
+# Copy to .github/workflows/llmops.yml. Linted with actionlint; NOT RUN on GitHub.
+# Pin third-party actions to a full commit SHA in real use; major tags can move.
+name: llmops
+on:
+  pull_request:
+  push: {branches: [main]}
+permissions: {contents: read}
+env:
+  DIR: genai_job_ready/12_llmops/code
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -r requirements.txt
+        working-directory: ${{ env.DIR }}
+      - run: pytest -q          # includes release integrity: an edited prompt fails here
+        working-directory: ${{ env.DIR }}
+      - name: Test the alert rules
+        working-directory: ${{ env.DIR }}/stack
+        run: docker run --rm -v "$PWD:/w" -w /w --entrypoint promtool prom/prometheus:v3.17.0 test rules alerts_test.yml
+      # Add chapter 6's full golden-set gate here; it needs a model key or a local model.
+  image:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and smoke-test
+        working-directory: ${{ env.DIR }}
+        run: |
+          docker build -t app:ci .
+          docker run -d --name app -p 8000:8000 app:ci
+          for _ in $(seq 1 30); do curl -fs localhost:8000/readyz && break; sleep 1; done
+          curl -fs localhost:8000/ask -H 'content-type: application/json' \
+            -d '{"question":"How many sick leave days?"}' | grep -q '"outcome":"answered"'
+      - if: github.ref == 'refs/heads/main'
+        name: Keep the tested image
+        run: docker save app:ci -o "$RUNNER_TEMP/app.tar"
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with: {name: image, path: "${{ runner.temp }}/app.tar", retention-days: 1}
+  publish:             # only this job can write packages, and it never runs pull-request code
+    needs: image
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {packages: write}
+    steps:
+      - uses: actions/download-artifact@v8
+        with: {name: image, path: "${{ runner.temp }}"}
+      - name: Push, tagged with the commit
+        env: {TOKEN: "${{ secrets.GITHUB_TOKEN }}", ACTOR: "${{ github.actor }}"}
+        run: |
+          docker load -i "$RUNNER_TEMP/app.tar"
+          echo "$TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+          image="ghcr.io/${GITHUB_REPOSITORY,,}/policy-assistant:${GITHUB_SHA}"
+          docker tag app:ci "$image" && docker push "$image"
+  deploy:
+    needs: publish
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production    # add required reviewers in the repository settings
+    steps:
+      - run: echo "Deploy the canary here, watch the guardrails, then promote or roll back"

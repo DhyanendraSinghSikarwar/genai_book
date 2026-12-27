@@ -1,0 +1,14 @@
+// Jenkins declarative pipeline. NOT RUN (no Jenkins server). Needs an agent with Python and Docker.
+pipeline {
+  agent any
+  environment { DIR = 'genai_job_ready/12_llmops/code' }
+  stages {
+    stage('Test') {
+      steps { dir(env.DIR) { sh 'python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/pytest -q' } }
+    }
+    stage('Image') {
+      when { branch 'main' }
+      steps { dir(env.DIR) { sh 'docker build -t policy-assistant:$GIT_COMMIT .' } }
+    }
+  }
+}

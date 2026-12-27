@@ -1,0 +1,15 @@
+# KEDA: scale on request rate from Prometheus instead of CPU. NOT RUN (no KEDA installed).
+# Use this INSTEAD of the HorizontalPodAutoscaler in k8s/app.yaml, never both.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: {name: policy-assistant, namespace: llmops}
+spec:
+  scaleTargetRef: {name: policy-assistant}
+  minReplicaCount: 2
+  maxReplicaCount: 6
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus.monitoring.svc:9090   # your Prometheus
+        query: sum(rate(app_requests_total[1m]))
+        threshold: "5"        # requests per second per pod (example; measure yours)

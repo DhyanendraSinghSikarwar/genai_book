@@ -1,0 +1,6 @@
+# Second file for our stack: -f docker-compose.yml -f docker-compose.langfuse.yml
+services:
+  otel-collector:
+    command: ["--config=/etc/otelcol/config.yaml", "--config=/etc/otelcol/backends.yaml"]
+    environment: {LANGFUSE_AUTH: "${LANGFUSE_AUTH:?set it, see README.md}"}
+    volumes: [./otel-collector.backends.yaml:/etc/otelcol/backends.yaml:ro]

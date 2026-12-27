@@ -1,0 +1,5 @@
+# DVC and the auto-instrumentation example (separate environment)
+dvc==3.68.0
+openai==3.76.1
+opentelemetry-sdk==1.46.2
+opentelemetry-instrumentation-genai-openai==1.4b0
