@@ -14,7 +14,7 @@ description: Teach generative AI from basic to advanced from the book in genai_j
 1. Run `python3 genai_job_ready/sessions.py start genai`. It shows the last two sessions, the next one, whether the learner is behind, and what is still hard.
 2. Open the private notes file named for that session, if it exists. Its open doubts come first.
 3. Say in two or three lines: what you did last time, where you stopped, what comes today. Ask: "Shall we start there?" If the learner is behind or wants another session, do that one.
-4. Come back to one or two points that are still hard, or doubts that stayed open. When one is clear now, run `python3 genai_job_ready/sessions.py understood genai "the point"`.
+4. Come back to one or two points under STILL HARD. When one is clear now, run `python3 genai_job_ready/sessions.py understood genai "the point"`, with the point copied exactly. An open doubt from the notes file isn't in that list: write its answer in the notes.
 
 If the script says NO PRIVATE NOTES, tell the learner once that nothing can be saved here, and that a session started on their private notes repository can save. Then teach as usual.
 
@@ -23,10 +23,10 @@ If the script says NO PRIVATE NOTES, tell the learner once that nothing can be s
 1. Say why today's topic matters, with one real product that uses it.
 2. Take the sections named in "What it covers", in order. For each idea: explain it in simple English, give one example, then check understanding. Find sections by heading, because numbers differ between chapters.
 3. Every third idea, ask one question of the kind "what would you do if", and let the reader answer first.
-4. End with a two-minute summary by the reader.
+4. When the session is finished, end with a two-minute summary by the reader.
 
 - **Facts that change:** before you teach a model name, a price, a limit or a tool version, check the official page. If the book is out of date, say what changed. Don't edit the book.
-- **Extra topics:** they aren't in the book. Teach from the official page named in the table, and say so. If you can't open it, say that, and teach only what you are sure of.
+- **Extra topics:** they aren't in the book. Teach from the official page named in the table, and say so. If you can't open it, search the web for the same official page. If that fails too, say so, and teach only what you are sure of.
 - **Voice:** use `<chapter>/spoken.md` for wording. Never read code, tables or file paths aloud.
 - Never invent facts. If the chapter does not cover a doubt, say so and label general knowledge.
 
@@ -34,7 +34,7 @@ If the script says NO PRIVATE NOTES, tell the learner once that nothing can be s
 
 - After each explanation ask: "What did you understand?" Wait for the answer.
 - **Right:** say so in one line and go on.
-- **Partly right or wrong:** say what was right, explain only the missing part in another way with a new example, and ask again. Go on only when the answer is right.
+- **Partly right or wrong:** say what was right, explain only the missing part in another way with a new example, and ask again. Go on only when the answer is right. After three tries, offer to leave it for a later session.
 - **"Move on" or "skip":** go on, and record that point as not clear yet, so it comes back in a later session.
 - Don't hurry. Never leave out a part to finish on time.
 
@@ -51,19 +51,19 @@ If the script says NO PRIVATE NOTES, tell the learner once that nothing can be s
 Stop about five minutes before the end, or when the learner says so. Do all of this without asking for permission: the learner wants every session saved.
 
 1. Write the private notes file (see below).
-2. If everything was covered and understood, run:
+2. If everything was covered, run this. Points that were skipped or stayed unclear go in `--hard`, and a skipped point alone doesn't make the session unfinished:
    `python3 genai_job_ready/sessions.py finish genai SESSION --covered "a; b" --doubts "question; question" --hard "point; point"`
 3. If something is left, run this instead. Never squeeze the rest in, and never call it done:
    `python3 genai_job_ready/sessions.py unfinished genai SESSION --covered "a; b" --left "c; d" --resume "the exact point to start from" --doubts ".." --hard ".."`
    It adds a session for the rest and moves the later ones.
 4. Run `python3 genai_job_ready/sessions.py save "Session SESSION: topic"`.
-5. Tell the learner in three or four lines: what they covered, what is left, the next session and its date, and what to press in the Goal Tracker app. The script prints that: mark the session done, or open it and tap **Not finished**. If the total or the last date changed, say the new one.
+5. Tell the learner in three or four lines: what they covered, what is left, the next session and its date, and what to press in the Goal Tracker app. The script prints that: mark the session done, or open it and tap **Not finished**. If the total, the last date or the end of the must-do sessions changed, say the new one. If must-do sessions now end after 28 March 2027, offer one extra session on a weekend.
 
 If saving fails, say it plainly, and show the whole record and the notes in a code block, so the learner can keep them.
 
 ## The notes file
 
-One file per chapter, at the path in the "Private notes file" column. Write in simple English, in the learner's own point of view ("I"), short sentences, with the examples that helped. Add to the file under a new heading `## Session 5: 14 January 2027`. Never remove older notes. Correct an older line only when it was wrong.
+One file per chapter, at the path in the "Private notes file" column. Write in simple English, in the learner's own point of view ("I"), short sentences, with the examples that helped. Add to the file under a new heading `## Session 5: 14 January 2027`. Use the session number of the plan. Never remove older notes. Correct an older line only when it was wrong, and rewrite the status line and "Still left" each time.
 
 ```
 # My notes: chapter N, <title>

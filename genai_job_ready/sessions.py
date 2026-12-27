@@ -142,9 +142,9 @@ class Plan:
     def save(self):
         if not NOTES:
             return
-        n, done = self.next(), sum(1 for r in self.rows if r[7])
+        n, done = self.next(), sum(1 for r in self.rows if r[7] and not r[7].endswith("part"))
         nxt = f"{self.rows[n][0]}, {self.rows[n][1]}" if n is not None else "all done"
-        head = (f"# Sessions: {self.name}\n\nTotal: {len(self.rows)}. Done: {done}. Left: {len(self.rows) - done}. Next: {nxt}. Last session: {self.rows[-1][1]}.\n\n"
+        head = (f"# Sessions: {self.name}\n\nTotal: {len(self.rows)}. Done: {done}. Left: {sum(1 for r in self.rows if not r[7])}. Next: {nxt}. Last session: {self.rows[-1][1]}.\n\n"
                 "| Session | Date | Topic | Teach from | What it covers | Notes file | Why it matters | Done |\n" + "| --- " * 8 + "|\n")
         write(self.path, head + "".join("| " + " | ".join(r) + " |\n" for r in self.rows))
 
@@ -165,12 +165,12 @@ def hard(lst):
 
 def write_hard(lst, rows):
     write(place(lst, "still_hard.md"), "# Still hard\n\nConcepts that were not clear yet. The tutor explains each one again, in another way, until it is.\n\n"
-          "| Concept | From session | Since |\n| --- | --- | --- |\n" + "".join("| " + " | ".join(r) + " |\n" for r in rows))
+          "| Concept | From session | Since |\n| --- | --- | --- |\n" + "".join("| " + " | ".join(r) + " |\n" for r in rows) + ("" if rows else "\nNothing right now.\n"))
 
 
 def log(plan, row, day, a, result):
     entry = [f"## {show(day)}, session {row[0]}: {re.sub('[*]', '', row[2])}", f"- Result: {result}"]
-    for head, val in (("Covered and understood", a.covered), ("Left", getattr(a, "left", "")), ("Start next time from", getattr(a, "resume", "")),
+    for head, val in (("Covered", a.covered), ("Left", getattr(a, "left", "")), ("Start next time from", getattr(a, "resume", "")),
                       ("Doubts", a.doubts), ("Not clear yet", a.hard)):
         if bullets(val):
             entry.append(f"- {head}: " + "; ".join(bullets(val)))
@@ -231,7 +231,9 @@ def cmd_start(a):
     if n + 1 < len(plan.rows):
         print("AFTER THAT")
         tell(plan, n + 1)
-    print(f"\n{sum(1 for r in plan.rows if r[7])} of {len(plan.rows)} sessions done. Last session: {plan.rows[-1][1]}")
+    half = sum(r[7].endswith("part") for r in plan.rows)
+    print(f"\n{sum(1 for r in plan.rows if r[7]) - half} of {len(plan.rows)} sessions finished" + (f", {half} stopped halfway" if half else "") + f". Last session: {plan.rows[-1][1]}")
+    must(plan)
     h = hard(a.list)
     if h:
         print(f"\nSTILL HARD ({len(h)}). Come back to the oldest first:")
@@ -246,6 +248,13 @@ def cmd_start(a):
                 print(f"  {x[0]} ({x[2]}): {x[1]}")
 
 
+def must(plan):
+    """The must-do group has a date of its own, so say where it ends now."""
+    m = [r for r in plan.rows if "Must do." in r[6]]
+    if m and not m[-1][7]:
+        print(f"Must-do sessions end on {m[-1][1]}")
+
+
 def after(plan, day):
     plan.replan(day + D.timedelta(1))
     plan.save()
@@ -253,6 +262,7 @@ def after(plan, day):
         print("Next: ", end="")
         tell(plan, plan.next())
     print(f"Total sessions: {len(plan.rows)}. Last session: {plan.rows[-1][1]}")
+    must(plan)
 
 
 def open_row(a):
@@ -289,7 +299,7 @@ def cmd_understood(a):
     rows = hard(a.list)
     left = [r for r in rows if r[0].lower() != cell(a.concept).lower()]
     if len(left) == len(rows):
-        sys.exit("No such hard point. The names are in still_hard.md.")
+        return print("That point isn't in still_hard.md, so there is nothing to clear. Write the answer in the notes file.")
     write_hard(a.list, left)
     print(f"Cleared. {len(left)} hard point(s) left.")
 
@@ -308,7 +318,7 @@ def cmd_mark(a):
     again = "done" if a.level == "confident" and old and old[2] == "confident" else show(day + D.timedelta(AGAIN[a.level]))
     new = [a.question, topic, a.level, show(day), again]
     q = [new if x is old else x for x in q] if old else q + [new]
-    write(place("interviews", "question_marks.md"), "# Interview questions so far\n\nweak: comes back next session. okay: after a week. confident: answered well "
+    write(place("interviews", "question_marks.md"), "# Interview questions so far\n\nB1P03-Q2 means Book 1, Part 3, question 2.\n\nweak: comes back next session. okay: after a week. confident: answered well "
           "without help, checked once more after a month.\n\nConfident: {} of {} asked.\n\n".format(sum(x[2] == "confident" for x in q), len(q))
           + "| Question | Topic | Mark | Last asked | Ask again |\n| --- | --- | --- | --- | --- |\n" + "".join("| " + " | ".join(x) + " |\n" for x in q))
     print(f"{a.question}: {a.level}, " + ("no need to ask again" if again == "done" else f"ask again on {again}"))
