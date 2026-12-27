@@ -1,0 +1,4 @@
+# Acceptance harness and its own tests. Tested with Python 3.13 on CPU, Linux, 2026-12-27.
+# The stub service uses only the standard library.
+httpx==0.29.0
+pytest==9.2.0
