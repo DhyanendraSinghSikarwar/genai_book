@@ -35,6 +35,9 @@ Evidence: [SKILLS.md](SKILLS.md), [JOBS.md](JOBS.md), [INTERVIEWS.md](INTERVIEWS
 
 Every chapter follows the 10-part template: business problem, theory, steps, variations, production, pinned code, failures, interview answers, exercises and revision sheet, dated sources. Plus a spoken version.
 
+## Teaching plan (27 December 2026)
+[SESSIONS.md](SESSIONS.md) divides every section of all 17 chapters into 129 sessions of 45 minutes, in the order that is easiest to understand, with ten topics this book doesn't have. The tutor follows that file. The study plan below is the older outline by chapter, for reading alone.
+
 ## Study plan
 Assumes about 10 hours a week (change it to your number). Weeks are estimates.
 

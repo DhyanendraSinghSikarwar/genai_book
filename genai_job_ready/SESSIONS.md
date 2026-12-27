@@ -1,85 +1,158 @@
 # GenAI sessions
 
-**It takes 65 sessions of 45 minutes to cover all 17 chapters.** 54 sessions teach the chapters and 11 are quizzes, mock interviews and reviews. They run from Thu 31 Dec 2026 to Fri 24 Dec 2027. The last chapter ends on Fri 15 Oct 2027.
+**Goal: from basic to advanced generative AI, as the industry uses it now.** Every section of all 17 chapters is here.
 
-The chapters needed first (5, 6, 7, 2, 12, 13, 16 and 4) are covered by Fri 26 Mar 2027, in 26 sessions.
+**It takes 129 sessions of 45 minutes, on Thursdays and Fridays:** 112 teach the chapters, 10 teach important topics the book doesn't have, and 7 are quizzes, reviews and mock interviews.
 
-One session covers about 2,500 words of a chapter: one idea, one example and one check question at a time. Sections are cut by length, so some sessions start in the middle of a section.
+**Order:** by what you must know first, not by chapter number. It starts from the ML you know: a neural network, then how a language model works, then prompts, search, RAG and evaluation. You see a simple version of each first, and come back for the deeper parts. Each session uses only earlier ones. By Fri 26 Mar 2027 you have what a first RAG project needs.
 
-Not covered here: building the projects P1 to P15 and the capstone, and running the code. These are for you to build, outside these sessions.
+- **Level 1, basics: from ML to your first working app:** sessions 1 to 26, until Fri 26 Mar 2027.
+- **Level 2, builder: finish the core:** sessions 27 to 50, until Fri 18 Jun 2027.
+- **Level 3, production: frameworks, safety, speed and running it live:** sessions 51 to 85, until Thu 21 Oct 2027.
+- **Level 4, advanced: tuning, images and speech, cloud, design, the job:** sessions 86 to 129, until Thu 23 Mar 2028.
 
-## How to use this list
+**Extra topics, not in the book:** From logistic regression to a neural network (session 1); Hands-on: load and run an open model with Hugging Face (session 27); Knowledge graphs: build one, and ask it questions (session 43); Building with AI coding tools: write the spec first (session 49); Is it worth building? Business case, users and value (session 83); Labelling data and collecting human feedback (session 84); Small models on a phone or laptop (session 93); Foundation models for forecasts and tables (session 94); Looking inside a model: what we can and cannot explain (session 95); Copyright, licences and proof of origin (session 103). The tutor teaches these from the official pages named in the table.
 
-- Find today's date in India. If it has no row, take the next session that isn't done.
-- "Done" is empty for you to fill in, or ask the tutor to tick it.
-- If a session runs over, finish it next time and move the rest one step back.
+**Not included:** building the projects P1 to P17 and the capstone, and running the code. Those are yours to do outside these sessions.
+
+The book's facts were checked in December 2026. The tutor checks model names, prices and tool versions against the official pages before teaching them.
+
+Days: Thu, Fri
+
+## How this list is used
+
+This is the plan, and it holds nothing about the learner. The learner's own copy, with the sessions done, history, doubts and marks, is in a private notes repository. When a session isn't finished, the tutor adds a new one there, such as 5b, and every later session moves on by one class day. The other numbers stay the same.
 
 ## Sessions
 
-| Session | Date | Topic | Teach from | What it covers | Done |
+| Session | Date | Topic | Teach from | What it covers | Private notes file |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Thu 31 Dec 2026 | Chapter 5, RAG, part 1 of 2 | `genai_job_ready/05_rag/chapter.md` | From "1. The business problem" to "4.18 Text-to-SQL" |  |
-| 2 | Fri 1 Jan 2027 | Chapter 5, RAG, part 2 of 2 | `genai_job_ready/05_rag/chapter.md` | From "4.19 Access control" to "One-page revision" |  |
-| 3 | Thu 7 Jan 2027 | Chapter 6, evaluation, part 1 of 2 | `genai_job_ready/06_evaluation/chapter.md` | From "1. The business problem" to "4.8 Regression tests in CI" |  |
-| 4 | Fri 8 Jan 2027 | Chapter 6, evaluation, part 2 of 2 | `genai_job_ready/06_evaluation/chapter.md` | From "4.9 Online evaluation and A/B tests" to "One-page revision" |  |
-| 5 | Thu 14 Jan 2027 | Chapter 7, agents, part 1 of 3 | `genai_job_ready/07_agents/chapter.md` | From "1. The business problem" to "4.9 Multi-agent" |  |
-| 6 | Fri 15 Jan 2027 | Chapter 7, agents, part 2 of 3 | `genai_job_ready/07_agents/chapter.md` | From "4.10 Memory" to "Short examples for tools without a file in `code/`" |  |
-| 7 | Thu 21 Jan 2027 | Chapter 7, agents, part 3 of 3 | `genai_job_ready/07_agents/chapter.md` | From "6. Production" to "One-page revision" |  |
-| 8 | Fri 22 Jan 2027 | Chapter 2, APIs and backend, part 1 of 3 | `genai_job_ready/02_apis_backend/chapter.md` | From "1. The business problem" to "2.15 Idempotency" |  |
-| 9 | Thu 28 Jan 2027 | Chapter 2, APIs and backend, part 2 of 3 | `genai_job_ready/02_apis_backend/chapter.md` | From "2.16 Cost tracking" to "4.10 Queues and durable jobs" |  |
-| 10 | Fri 29 Jan 2027 | Chapter 2, APIs and backend, part 3 of 3 | `genai_job_ready/02_apis_backend/chapter.md` | From "Tools in this chapter" to "One-page revision" |  |
-| 11 | Thu 4 Feb 2027 | Chapter 12, running it live, part 1 of 3 | `genai_job_ready/12_llmops/chapter.md` | From "1. The business problem" to "4.3 Where versions live" |  |
-| 12 | Fri 5 Feb 2027 | Chapter 12, running it live, part 2 of 3 | `genai_job_ready/12_llmops/chapter.md` | From "4.4 Logging and PII" to "4.14 Kubernetes basics" |  |
-| 13 | Thu 11 Feb 2027 | Chapter 12, running it live, part 3 of 3 | `genai_job_ready/12_llmops/chapter.md` | From "4.15 LLM gateway" to "One-page revision" |  |
-| 14 | Fri 12 Feb 2027 | Chapter 13, security, part 1 of 4 | `genai_job_ready/13_security/chapter.md` | From "1. The business problem" to "4.2 Data leakage" |  |
-| 15 | Thu 18 Feb 2027 | Chapter 13, security, part 2 of 4 | `genai_job_ready/13_security/chapter.md` | From "4.3 Permissions and multi-tenancy" to "4.10 Red teaming your own system" |  |
-| 16 | Fri 19 Feb 2027 | Chapter 13, security, part 3 of 4 | `genai_job_ready/13_security/chapter.md` | From "4.11 Supply chain and poisoning" to "6.1 The tool layer (from `app.py`)" |  |
-| 17 | Thu 25 Feb 2027 | Chapter 13, security, part 4 of 4 | `genai_job_ready/13_security/chapter.md` | From "6.2 Test with a model that always obeys" to "One-page revision" |  |
-| 18 | Fri 26 Feb 2027 | Chapter 16, system design, part 1 of 5 | `genai_job_ready/16_system_design/chapter.md` | From "1. The business problem" to "Tools in this chapter" |  |
-| 19 | Thu 4 Mar 2027 | Chapter 16, system design, part 2 of 5 | `genai_job_ready/16_system_design/chapter.md` | From "4.1 Enterprise document Q&A with access control" to "4.3 Code assistant" |  |
-| 20 | Fri 5 Mar 2027 | Chapter 16, system design, part 3 of 5 | `genai_job_ready/16_system_design/chapter.md` | From "4.4 Document extraction pipeline" to "4.7 Real-time voice agent" |  |
-| 21 | Thu 11 Mar 2027 | Chapter 16, system design, part 4 of 5 | `genai_job_ready/16_system_design/chapter.md` | From "4.8 Multi-tenant LLM gateway" to "4.10 Search and recommendation with LLMs" |  |
-| 22 | Fri 12 Mar 2027 | Chapter 16, system design, part 5 of 5 | `genai_job_ready/16_system_design/chapter.md` | From "4.11 Deep research multi-agent system" to "One-page revision" |  |
-| 23 | Thu 18 Mar 2027 | Chapter 4, embeddings and search, part 1 of 3 | `genai_job_ready/04_embeddings_search/chapter.md` | From "1. The business problem" to "4.3 Vector stores compared" |  |
-| 24 | Fri 19 Mar 2027 | Chapter 4, embeddings and search, part 2 of 3 | `genai_job_ready/04_embeddings_search/chapter.md` | From "4.4 Tools in this chapter" to "6.4 Shorter vectors and smaller numbers" |  |
-| 25 | Thu 25 Mar 2027 | Chapter 4, embeddings and search, part 3 of 3 | `genai_job_ready/04_embeddings_search/chapter.md` | From "6.5 ANN: recall against latency" to "One-page revision" |  |
-| 26 | Fri 26 Mar 2027 | Quiz on chapters 5, 6 and 7, then explain your own project aloud | `genai_job_ready/05_rag/chapter.md`, `genai_job_ready/06_evaluation/chapter.md`, `genai_job_ready/07_agents/chapter.md` | Interview questions and exercises sections |  |
-| 27 | Fri 2 Apr 2027 | Chapter 1, LLM foundations, part 1 of 3 | `genai_job_ready/01_llm_foundations/chapter.md` | From "1. The business problem" to "2.7 Context window" |  |
-| 28 | Fri 9 Apr 2027 | Chapter 1, LLM foundations, part 2 of 3 | `genai_job_ready/01_llm_foundations/chapter.md` | From "2.8 KV cache and speed" to "5. Production" |  |
-| 29 | Fri 16 Apr 2027 | Chapter 1, LLM foundations, part 3 of 3 | `genai_job_ready/01_llm_foundations/chapter.md` | From "Tools in this chapter" to "One-page revision" |  |
-| 30 | Fri 23 Apr 2027 | Chapter 3, prompts and context, part 1 of 3 | `genai_job_ready/03_prompt_context/chapter.md` | From "1. The business problem" to "4.6 Self-consistency" |  |
-| 31 | Fri 30 Apr 2027 | Chapter 3, prompts and context, part 2 of 3 | `genai_job_ready/03_prompt_context/chapter.md` | From "4.7 Structured output" to "4.15 Automatic prompt optimisation" |  |
-| 32 | Fri 7 May 2027 | Chapter 3, prompts and context, part 3 of 3 | `genai_job_ready/03_prompt_context/chapter.md` | From "4.16 Compressing prompts" to "One-page revision" |  |
-| 33 | Fri 14 May 2027 | Chapter 8, agent frameworks, part 1 of 3 | `genai_job_ready/08_frameworks/chapter.md` | From "1. The business problem" to "4.8 Claude: tool runner, Agent SDK, Managed Agents" |  |
-| 34 | Fri 21 May 2027 | Chapter 8, agent frameworks, part 2 of 3 | `genai_job_ready/08_frameworks/chapter.md` | From "4.9 OpenAI Agents SDK" to "5. Tools in this chapter" |  |
-| 35 | Fri 28 May 2027 | Chapter 8, agent frameworks, part 3 of 3 | `genai_job_ready/08_frameworks/chapter.md` | From "How to choose" to "One-page revision" |  |
-| 36 | Fri 4 Jun 2027 | Chapter 9, MCP and protocols, part 1 of 3 | `genai_job_ready/09_mcp_protocols/chapter.md` | From "1. The business problem" to "4.4 Asking the user: elicitation" |  |
-| 37 | Fri 11 Jun 2027 | Chapter 9, MCP and protocols, part 2 of 3 | `genai_job_ready/09_mcp_protocols/chapter.md` | From "4.5 Other agent protocols" to "5.4 Scale, latency, cost" |  |
-| 38 | Fri 18 Jun 2027 | Chapter 9, MCP and protocols, part 3 of 3 | `genai_job_ready/09_mcp_protocols/chapter.md` | From "5.5 Monitoring" to "9. Exercises and revision" |  |
-| 39 | Fri 25 Jun 2027 | Chapter 10, fine-tuning, part 1 of 3 | `genai_job_ready/10_fine_tuning/chapter.md` | From "1. The business problem" to "4.4 Other PEFT methods" |  |
-| 40 | Fri 2 Jul 2027 | Chapter 10, fine-tuning, part 2 of 3 | `genai_job_ready/10_fine_tuning/chapter.md` | From "4.5 SFT and instruction tuning" to "5.1 Serving your model" |  |
-| 41 | Fri 9 Jul 2027 | Chapter 10, fine-tuning, part 3 of 3 | `genai_job_ready/10_fine_tuning/chapter.md` | From "5.2 Distributed training, in brief" to "One-page revision" |  |
-| 42 | Fri 16 Jul 2027 | Chapter 11, serving, cost and speed, part 1 of 3 | `genai_job_ready/11_serving_cost/chapter.md` | From "1. The business problem" to "4.1 Streaming" |  |
-| 43 | Fri 23 Jul 2027 | Chapter 11, serving, cost and speed, part 2 of 3 | `genai_job_ready/11_serving_cost/chapter.md` | From "4.2 Prompt caching at an API" to "6.1 Prefill, decode, KV cache, batching (`mechanics.py`)" |  |
-| 44 | Fri 30 Jul 2027 | Chapter 11, serving, cost and speed, part 3 of 3 | `genai_job_ready/11_serving_cost/chapter.md` | From "6.2 Speculative decoding by hand (`speculative.py`)" to "One-page revision" |  |
-| 45 | Fri 6 Aug 2027 | Chapter 14, images, documents and speech, part 1 of 4 | `genai_job_ready/14_multimodal/chapter.md` | From "1. The business problem" to "3.1 A document extraction system" |  |
-| 46 | Fri 13 Aug 2027 | Chapter 14, images, documents and speech, part 2 of 4 | `genai_job_ready/14_multimodal/chapter.md` | From "3.2 A voice agent" to "4.9 Voice agent stacks" |  |
-| 47 | Fri 20 Aug 2027 | Chapter 14, images, documents and speech, part 3 of 4 | `genai_job_ready/14_multimodal/chapter.md` | From "4.10 Controlling image generation" to "6.6 Text to speech (`ex06`)" |  |
-| 48 | Fri 27 Aug 2027 | Chapter 14, images, documents and speech, part 4 of 4 | `genai_job_ready/14_multimodal/chapter.md` | From "6.7 Turn detection and latency (`ex07`, `ex10`, `ex08`)" to "One-page revision" |  |
-| 49 | Fri 3 Sep 2027 | Chapter 15, cloud, part 1 of 4 | `genai_job_ready/15_cloud/chapter.md` | From "1. The business problem" to "4.2 Bedrock Knowledge Bases (managed RAG)" |  |
-| 50 | Fri 10 Sep 2027 | Chapter 15, cloud, part 2 of 4 | `genai_job_ready/15_cloud/chapter.md` | From "4.3 Bedrock Guardrails" to "4.12 Other Azure services you will hear" |  |
-| 51 | Fri 17 Sep 2027 | Chapter 15, cloud, part 3 of 4 | `genai_job_ready/15_cloud/chapter.md` | From "4.13 Google Cloud" to "5.7 Data residency in India" |  |
-| 52 | Fri 24 Sep 2027 | Chapter 15, cloud, part 4 of 4 | `genai_job_ready/15_cloud/chapter.md` | From "5.8 Infrastructure as code (Terraform)" to "One-page revision" |  |
-| 53 | Fri 1 Oct 2027 | Chapter 17, getting the job, part 1 of 3 | `genai_job_ready/17_career/chapter.md` | From "1. The problem" to "4.2 From TF-IDF to transformers" |  |
-| 54 | Fri 8 Oct 2027 | Chapter 17, getting the job, part 2 of 3 | `genai_job_ready/17_career/chapter.md` | From "4.3 Classification: which approach" to "7. Study plan" |  |
-| 55 | Fri 15 Oct 2027 | Chapter 17, getting the job, part 3 of 3 | `genai_job_ready/17_career/chapter.md` | From "8. Mock interview with model answers" to "One-page revision" |  |
-| 56 | Fri 22 Oct 2027 | Quiz on chapters 2, 12 and 13 | `genai_job_ready/02_apis_backend/chapter.md`, `genai_job_ready/12_llmops/chapter.md`, `genai_job_ready/13_security/chapter.md` | Interview questions and exercises sections |  |
-| 57 | Fri 29 Oct 2027 | Quiz on chapters 4 and 16 | `genai_job_ready/04_embeddings_search/chapter.md`, `genai_job_ready/16_system_design/chapter.md` | Interview questions and exercises sections |  |
-| 58 | Fri 5 Nov 2027 | Quiz on chapters 1, 3 and 8 | `genai_job_ready/01_llm_foundations/chapter.md`, `genai_job_ready/03_prompt_context/chapter.md`, `genai_job_ready/08_frameworks/chapter.md` | Interview questions and exercises sections |  |
-| 59 | Fri 12 Nov 2027 | Quiz on chapters 9, 10 and 11 | `genai_job_ready/09_mcp_protocols/chapter.md`, `genai_job_ready/10_fine_tuning/chapter.md`, `genai_job_ready/11_serving_cost/chapter.md` | Interview questions and exercises sections |  |
-| 60 | Fri 19 Nov 2027 | Quiz on chapters 14 and 15 | `genai_job_ready/14_multimodal/chapter.md`, `genai_job_ready/15_cloud/chapter.md` | Interview questions and exercises sections |  |
-| 61 | Fri 26 Nov 2027 | Mock interview 1 | `genai_job_ready/INTERVIEWS.md` | You answer first, then feedback |  |
-| 62 | Fri 3 Dec 2027 | Mock interview 2 | `genai_job_ready/INTERVIEWS.md` | You answer first, then feedback |  |
-| 63 | Fri 10 Dec 2027 | Repeat your three weakest chapters | `genai_job_ready/progress.md` | You answer first, then feedback |  |
-| 64 | Fri 17 Dec 2027 | Project review | the project file of the chapter you built | You answer first, then feedback |  |
-| 65 | Fri 24 Dec 2027 | Capstone review | `genai_job_ready/capstone/capstone.md` | You answer first, then feedback |  |
+| 1 | Thu 31 Dec 2026 | Extra: From logistic regression to a neural network | not in the book: https://docs.pytorch.org/tutorials/beginner/basics/intro.html | Layers, loss, backpropagation and training, linked to the ML you know | `genai/notes/extra_topics.md` |
+| 2 | Fri 1 Jan 2027 | Chapter 1, LLM foundations: what an LLM does, and tokens | `genai_job_ready/01_llm_foundations/chapter.md` | "1. The business problem" to "2.3 Tokenization" | `genai/notes/01_llm_foundations.md` |
+| 3 | Thu 7 Jan 2027 | Chapter 1, LLM foundations: embeddings and attention | `genai_job_ready/01_llm_foundations/chapter.md` | "2.4 Embeddings" to "2.5 Attention and the transformer block" | `genai/notes/01_llm_foundations.md` |
+| 4 | Fri 8 Jan 2027 | Chapter 1, LLM foundations: choosing the next token, the context window and speed | `genai_job_ready/01_llm_foundations/chapter.md` | "2.6 Choosing the next token (sampling)" to "2.8 KV cache and speed" | `genai/notes/01_llm_foundations.md` |
+| 5 | Thu 14 Jan 2027 | Chapter 3, prompts and context: what goes into a request | `genai_job_ready/03_prompt_context/chapter.md` | "1. The business problem" to "4. Variations" | `genai/notes/03_prompt_context.md` |
+| 6 | Fri 15 Jan 2027 | Chapter 2, APIs and backend: what a model API looks like | `genai_job_ready/02_apis_backend/chapter.md` | "1. The business problem" to "2.3 What a model API looks like" | `genai/notes/02_apis_backend.md` |
+| 7 | Thu 21 Jan 2027 | Chapter 4, embeddings and search: vectors and similarity | `genai_job_ready/04_embeddings_search/chapter.md` | "1. The business problem" to "2.7 Making each number smaller" | `genai/notes/04_embeddings_search.md` |
+| 8 | Fri 22 Jan 2027 | Chapter 4, embeddings and search: keyword, dense and mixed search | `genai_job_ready/04_embeddings_search/chapter.md` | "2.8 BM25: keyword ranking from first principles" to "4.1 Retrieval methods" | `genai/notes/04_embeddings_search.md` |
+| 9 | Thu 28 Jan 2027 | Chapter 5, RAG: the two pipelines, and a simple RAG | `genai_job_ready/05_rag/chapter.md` | "1. The business problem" to "4.1 Naive RAG" | `genai/notes/05_rag.md` |
+| 10 | Fri 29 Jan 2027 | Chapter 3, prompts and context: examples, step-by-step thinking and splitting a task | `genai_job_ready/03_prompt_context/chapter.md` | "4.1 Zero-shot" to "4.7 Structured output" | `genai/notes/03_prompt_context.md` |
+| 11 | Thu 4 Feb 2027 | Chapter 2, APIs and backend: streaming, structured output and tool calls | `genai_job_ready/02_apis_backend/chapter.md` | "2.11 Provider abstraction and fallback" to "2.19 Authentication: who is calling" | `genai/notes/02_apis_backend.md` |
+| 12 | Fri 5 Feb 2027 | Chapter 6, evaluation: the evaluation loop and a golden set | `genai_job_ready/06_evaluation/chapter.md` | "1. The business problem" to "4.3 Retrieval metrics" | `genai/notes/06_evaluation.md` |
+| 13 | Thu 11 Feb 2027 | Chapter 5, RAG: better retrieval | `genai_job_ready/05_rag/chapter.md` | "4.2 Hybrid search" to "4.10 Hierarchical retrieval and RAPTOR" | `genai/notes/05_rag.md` |
+| 14 | Fri 12 Feb 2027 | Chapter 6, evaluation: judging answers: rules, models, RAG and agents | `genai_job_ready/06_evaluation/chapter.md` | "4.4 Code checks and reference overlap" to "4.7 Agent evaluation" | `genai/notes/06_evaluation.md` |
+| 15 | Thu 18 Feb 2027 | Chapter 1, LLM foundations: how models are trained, experts and reasoning | `genai_job_ready/01_llm_foundations/chapter.md` | "2.9 How models are trained" to "2.11 Reasoning models" | `genai/notes/01_llm_foundations.md` |
+| 16 | Fri 19 Feb 2027 | Chapter 1, LLM foundations: choosing a model | `genai_job_ready/01_llm_foundations/chapter.md` | "3. How it works, step by step: choosing a model" to "4.5 Current model families (checked 26 December 2026; they change monthly)" | `genai/notes/01_llm_foundations.md` |
+| 17 | Thu 25 Feb 2027 | Chapter 5, RAG: graph, self-checking, agentic RAG, and who may see what | `genai_job_ready/05_rag/chapter.md` | "4.11 GraphRAG" to "5. Production" | `genai/notes/05_rag.md` |
+| 18 | Fri 26 Feb 2027 | Chapter 2, APIs and backend: slow calls, errors and retries | `genai_job_ready/02_apis_backend/chapter.md` | "2.4 Async, and the one mistake" to "2.10 Circuit breaker" | `genai/notes/02_apis_backend.md` |
+| 19 | Thu 4 Mar 2027 | Chapter 3, prompts and context: context budget, long chats and caching | `genai_job_ready/03_prompt_context/chapter.md` | "4.8 Context budget and ordering" to "4.11 Prompt caching" | `genai/notes/03_prompt_context.md` |
+| 20 | Fri 5 Mar 2027 | Chapter 2, APIs and backend: building the service, and frameworks | `genai_job_ready/02_apis_backend/chapter.md` | "3. How to build it, step by step" to "4.5 Backend frameworks" | `genai/notes/02_apis_backend.md` |
+| 21 | Thu 11 Mar 2027 | Quiz: models, prompts, search and RAG | the chapters of this level | You answer first, then feedback. Weak and not yet understood points first | `genai/notes/reviews.md` |
+| 22 | Fri 12 Mar 2027 | Chapter 7, agents: workflow or agent, and the loop | `genai_job_ready/07_agents/chapter.md` | "1. The business problem" to "3. How to build one, step by step" | `genai/notes/07_agents.md` |
+| 23 | Thu 18 Mar 2027 | Chapter 7, agents: patterns, saved state and human approval | `genai_job_ready/07_agents/chapter.md` | "4. Variations" to "4.7 Human approval" | `genai/notes/07_agents.md` |
+| 24 | Fri 19 Mar 2027 | Chapter 7, agents: errors, limits, many agents, memory and tools | `genai_job_ready/07_agents/chapter.md` | "4.8 Error handling and loop limits" to "4.11 Tool design" | `genai/notes/07_agents.md` |
+| 25 | Thu 25 Mar 2027 | Chapter 6, evaluation: tests on every change, A/B tests and tools | `genai_job_ready/06_evaluation/chapter.md` | "4.8 Regression tests in CI" to "Tools in this chapter" | `genai/notes/06_evaluation.md` |
+| 26 | Fri 26 Mar 2027 | Explain your own project aloud, then a short mock interview | `genai_job_ready/INTERVIEWS.md` | You answer first, then feedback. Weak and not yet understood points first | `genai/notes/reviews.md` |
+| 27 | Thu 1 Apr 2027 | Extra: Hands-on: load and run an open model with Hugging Face | not in the book: https://huggingface.co/docs/transformers | Tokenizer, model, generate, and reading a model card | `genai/notes/extra_topics.md` |
+| 28 | Fri 2 Apr 2027 | Chapter 1, LLM foundations: running a model: production, tools and a small comparison | `genai_job_ready/01_llm_foundations/chapter.md` | "5. Production" to "6.1 A small model comparison" | `genai/notes/01_llm_foundations.md` |
+| 29 | Thu 8 Apr 2027 | Chapter 1, LLM foundations: when it fails, and quiz | `genai_job_ready/01_llm_foundations/chapter.md` | "7. Failures and debugging" to "One-page revision" | `genai/notes/01_llm_foundations.md` |
+| 30 | Fri 9 Apr 2027 | Chapter 3, prompts and context: memory, versions and prompt tests | `genai_job_ready/03_prompt_context/chapter.md` | "4.12 Memory" to "4.17 Prompt injection basics" | `genai/notes/03_prompt_context.md` |
+| 31 | Thu 15 Apr 2027 | Chapter 3, prompts and context: tools, production and code | `genai_job_ready/03_prompt_context/chapter.md` | "Tools in this chapter" to "6.4 Caching with Claude (not run)" | `genai/notes/03_prompt_context.md` |
+| 32 | Fri 16 Apr 2027 | Chapter 3, prompts and context: when it fails, and quiz | `genai_job_ready/03_prompt_context/chapter.md` | "7. Failures and debugging" to "One-page revision" | `genai/notes/03_prompt_context.md` |
+| 33 | Thu 22 Apr 2027 | Chapter 2, APIs and backend: gateways, queues and tools | `genai_job_ready/02_apis_backend/chapter.md` | "4.6 API styles between services" to "5. Production" | `genai/notes/02_apis_backend.md` |
+| 34 | Fri 23 Apr 2027 | Chapter 2, APIs and backend: production and code | `genai_job_ready/02_apis_backend/chapter.md` | "5.1 Architecture" to "6.7 Local model results" | `genai/notes/02_apis_backend.md` |
+| 35 | Thu 29 Apr 2027 | Chapter 2, APIs and backend: when it fails, and quiz | `genai_job_ready/02_apis_backend/chapter.md` | "7. Failures and debugging" to "One-page revision" | `genai/notes/02_apis_backend.md` |
+| 36 | Fri 30 Apr 2027 | Chapter 4, embeddings and search: embedding models and vector databases | `genai_job_ready/04_embeddings_search/chapter.md` | "4.2 Embedding models" to "4.4 Tools in this chapter" | `genai/notes/04_embeddings_search.md` |
+| 37 | Thu 6 May 2027 | Chapter 4, embeddings and search: loading documents, size, cost and safety | `genai_job_ready/04_embeddings_search/chapter.md` | "4.5 Index choice" to "5.7 Security" | `genai/notes/04_embeddings_search.md` |
+| 38 | Fri 7 May 2027 | Chapter 4, embeddings and search: results: keyword, mixed and shorter vectors | `genai_job_ready/04_embeddings_search/chapter.md` | "6. Code and results" to "6.4 Shorter vectors and smaller numbers" | `genai/notes/04_embeddings_search.md` |
+| 39 | Thu 13 May 2027 | Chapter 4, embeddings and search: results: fast search and filters | `genai_job_ready/04_embeddings_search/chapter.md` | "6.5 ANN: recall against latency" to "6.7 Filtering in pgvector" | `genai/notes/04_embeddings_search.md` |
+| 40 | Fri 14 May 2027 | Chapter 4, embeddings and search: training an embedding model, and other tools | `genai_job_ready/04_embeddings_search/chapter.md` | "6.8 Fine-tuning the embedding model" to "6.11 ScaNN and three other tools" | `genai/notes/04_embeddings_search.md` |
+| 41 | Thu 20 May 2027 | Chapter 4, embeddings and search: when it fails, and quiz | `genai_job_ready/04_embeddings_search/chapter.md` | "7. Failures and debugging" to "One-page revision" | `genai/notes/04_embeddings_search.md` |
+| 42 | Fri 21 May 2027 | Chapter 5, RAG: production, tools and code | `genai_job_ready/05_rag/chapter.md` | "5.1 Architecture" to "6.6 Claude API (not run)" | `genai/notes/05_rag.md` |
+| 43 | Thu 27 May 2027 | Extra: Knowledge graphs: build one, and ask it questions | not in the book: https://neo4j.com/docs/ | Nodes, links, a first query, and when a graph beats plain search | `genai/notes/extra_topics.md` |
+| 44 | Fri 28 May 2027 | Chapter 5, RAG: when it fails, and quiz | `genai_job_ready/05_rag/chapter.md` | "7. Failures and debugging" to "One-page revision" | `genai/notes/05_rag.md` |
+| 45 | Thu 3 Jun 2027 | Chapter 6, evaluation: code, is the difference real, and quiz | `genai_job_ready/06_evaluation/chapter.md` | "6. Code" to "One-page revision" | `genai/notes/06_evaluation.md` |
+| 46 | Fri 4 Jun 2027 | Chapter 7, agents: safety, running code, and the tool map | `genai_job_ready/07_agents/chapter.md` | "4.12 Safety" to "5. Tools in this chapter" | `genai/notes/07_agents.md` |
+| 47 | Thu 10 Jun 2027 | Chapter 7, agents: production and code | `genai_job_ready/07_agents/chapter.md` | "Short examples for tools without a file in `code/`" to "7.4 Local model results" | `genai/notes/07_agents.md` |
+| 48 | Fri 11 Jun 2027 | Chapter 7, agents: when it fails, and quiz | `genai_job_ready/07_agents/chapter.md` | "8. Failures and debugging" to "One-page revision" | `genai/notes/07_agents.md` |
+| 49 | Thu 17 Jun 2027 | Extra: Building with AI coding tools: write the spec first | not in the book: https://github.github.com/spec-kit/ | Spec, plan, small steps, tests and review | `genai/notes/extra_topics.md` |
+| 50 | Fri 18 Jun 2027 | Quiz and mock interview on level 2 | `genai_job_ready/INTERVIEWS.md` | You answer first, then feedback. Weak and not yet understood points first | `genai/notes/reviews.md` |
+| 51 | Thu 24 Jun 2027 | Chapter 8, agent frameworks: what a framework does | `genai_job_ready/08_frameworks/chapter.md` | "1. The business problem" to "3. How to build it, step by step" | `genai/notes/08_frameworks.md` |
+| 52 | Fri 25 Jun 2027 | Chapter 8, agent frameworks: LangGraph, LangChain, LlamaIndex and others | `genai_job_ready/08_frameworks/chapter.md` | "4. Every tool" to "4.7 DSPy" | `genai/notes/08_frameworks.md` |
+| 53 | Thu 1 Jul 2027 | Chapter 8, agent frameworks: agent kits from Claude, OpenAI and Google | `genai_job_ready/08_frameworks/chapter.md` | "4.8 Claude: tool runner, Agent SDK, Managed Agents" to "4.13 AutoGen, Microsoft Agent Framework, Semantic Kernel" | `genai/notes/08_frameworks.md` |
+| 54 | Fri 2 Jul 2027 | Chapter 8, agent frameworks: AWS agents, no-code tools, and what each one sends | `genai_job_ready/08_frameworks/chapter.md` | "4.14 AWS: Strands Agents and Amazon Bedrock AgentCore" to "4.17 Measured: what each one sends" | `genai/notes/08_frameworks.md` |
+| 55 | Thu 8 Jul 2027 | Chapter 8, agent frameworks: choosing, production and code | `genai_job_ready/08_frameworks/chapter.md` | "5. Tools in this chapter" to "7. Code" | `genai/notes/08_frameworks.md` |
+| 56 | Fri 9 Jul 2027 | Chapter 8, agent frameworks: when it fails, and quiz | `genai_job_ready/08_frameworks/chapter.md` | "8. Failures and debugging" to "One-page revision" | `genai/notes/08_frameworks.md` |
+| 57 | Thu 15 Jul 2027 | Chapter 9, MCP and protocols: hosts, clients, servers and their life cycle | `genai_job_ready/09_mcp_protocols/chapter.md` | "1. The business problem" to "2.5 Extensions" | `genai/notes/09_mcp_protocols.md` |
+| 58 | Fri 16 Jul 2027 | Chapter 9, MCP and protocols: permission, and building or choosing a server | `genai_job_ready/09_mcp_protocols/chapter.md` | "2.6 Authorization" to "4.3 Choosing a client or host" | `genai/notes/09_mcp_protocols.md` |
+| 59 | Thu 22 Jul 2027 | Chapter 9, MCP and protocols: asking the user, other protocols, skills and sandboxes | `genai_job_ready/09_mcp_protocols/chapter.md` | "4.4 Asking the user: elicitation" to "4.7 Sandboxing, computer use, agent identity" | `genai/notes/09_mcp_protocols.md` |
+| 60 | Fri 23 Jul 2027 | Chapter 9, MCP and protocols: extensions, running it as a service, cost | `genai_job_ready/09_mcp_protocols/chapter.md` | "4.8 Extensions in practice: MCP Apps and Tasks" to "5.4 Scale, latency, cost" | `genai/notes/09_mcp_protocols.md` |
+| 61 | Thu 29 Jul 2027 | Chapter 9, MCP and protocols: security and code | `genai_job_ready/09_mcp_protocols/chapter.md` | "5.5 Monitoring" to "6. Code" | `genai/notes/09_mcp_protocols.md` |
+| 62 | Fri 30 Jul 2027 | Chapter 9, MCP and protocols: when it fails, and quiz | `genai_job_ready/09_mcp_protocols/chapter.md` | "7. Failures and debugging" to "9. Exercises and revision" | `genai/notes/09_mcp_protocols.md` |
+| 63 | Thu 5 Aug 2027 | Chapter 13, security: threats, and the OWASP list | `genai_job_ready/13_security/chapter.md` | "1. The business problem" to "2.4 OWASP Top 10 for LLM applications, 2026 edition" | `genai/notes/13_security.md` |
+| 64 | Fri 6 Aug 2027 | Chapter 13, security: prompt injection and data leaks | `genai_job_ready/13_security/chapter.md` | "3. How to secure an application, step by step" to "4.2 Data leakage" | `genai/notes/13_security.md` |
+| 65 | Thu 12 Aug 2027 | Chapter 13, security: permissions, agency and safe output | `genai_job_ready/13_security/chapter.md` | "4.3 Permissions and multi-tenancy" to "4.5 Output handling" | `genai/notes/13_security.md` |
+| 66 | Fri 13 Aug 2027 | Chapter 13, security: personal data, guardrails and limits | `genai_job_ready/13_security/chapter.md` | "4.6 PII detection and redaction" to "4.9 Misinformation" | `genai/notes/13_security.md` |
+| 67 | Thu 19 Aug 2027 | Chapter 13, security: red teaming, supply chain and regulation | `genai_job_ready/13_security/chapter.md` | "4.10 Red teaming your own system" to "4.12 Responsible AI and regulation" | `genai/notes/13_security.md` |
+| 68 | Fri 20 Aug 2027 | Chapter 13, security: tools and production | `genai_job_ready/13_security/chapter.md` | "Tools in this chapter" to "5.5 Release checklist" | `genai/notes/13_security.md` |
+| 69 | Thu 26 Aug 2027 | Chapter 13, security: which control stops which attack | `genai_job_ready/13_security/chapter.md` | "6. Code" to "6.5 Run it" | `genai/notes/13_security.md` |
+| 70 | Fri 27 Aug 2027 | Chapter 13, security: when it fails, and quiz | `genai_job_ready/13_security/chapter.md` | "7. Failures and debugging" to "One-page revision" | `genai/notes/13_security.md` |
+| 71 | Thu 2 Sep 2027 | Chapter 11, serving, cost and speed: two phases, memory and batching | `genai_job_ready/11_serving_cost/chapter.md` | "1. The business problem" to "2.6 Static against continuous batching" | `genai/notes/11_serving_cost.md` |
+| 72 | Fri 3 Sep 2027 | Chapter 11, serving, cost and speed: making it faster, and the first levers | `genai_job_ready/11_serving_cost/chapter.md` | "2.7 Prefix caching" to "4.4 Batch APIs" | `genai/notes/11_serving_cost.md` |
+| 73 | Thu 9 Sep 2027 | Chapter 11, serving, cost and speed: routing, API or own servers, and production | `genai_job_ready/11_serving_cost/chapter.md` | "4.5 Model routing and cascades" to "6. Code" | `genai/notes/11_serving_cost.md` |
+| 74 | Fri 10 Sep 2027 | Chapter 11, serving, cost and speed: results by hand and with llama.cpp | `genai_job_ready/11_serving_cost/chapter.md` | "6.1 Prefill, decode, KV cache, batching (`mechanics.py`)" to "6.4 Gateway (`gateway.py`)" | `genai/notes/11_serving_cost.md` |
+| 75 | Thu 16 Sep 2027 | Chapter 11, serving, cost and speed: when it fails, and quiz | `genai_job_ready/11_serving_cost/chapter.md` | "7. Failures and debugging" to "One-page revision" | `genai/notes/11_serving_cost.md` |
+| 76 | Fri 17 Sep 2027 | Chapter 12, running it live: life cycle, signals, versions and drift | `genai_job_ready/12_llmops/chapter.md` | "1. The business problem" to "2.6 Drift" | `genai/notes/12_llmops.md` |
+| 77 | Thu 23 Sep 2027 | Chapter 12, running it live: traces and where versions live | `genai_job_ready/12_llmops/chapter.md` | "3. How to do it, step by step" to "4.3 Where versions live" | `genai/notes/12_llmops.md` |
+| 78 | Fri 24 Sep 2027 | Chapter 12, running it live: logs, privacy, alerts, drift checks and cost | `genai_job_ready/12_llmops/chapter.md` | "4.4 Logging and PII" to "4.8 Cost dashboards" | `genai/notes/12_llmops.md` |
+| 79 | Thu 30 Sep 2027 | Chapter 12, running it live: releases, feedback and incidents | `genai_job_ready/12_llmops/chapter.md` | "4.9 CI/CD with GitHub Actions" to "4.12 Incident handling" | `genai/notes/12_llmops.md` |
+| 80 | Fri 1 Oct 2027 | Chapter 12, running it live: docker, Kubernetes and other tools | `genai_job_ready/12_llmops/chapter.md` | "4.13 Docker" to "4.16 Other tools job posts and interviews name" | `genai/notes/12_llmops.md` |
+| 81 | Thu 7 Oct 2027 | Chapter 12, running it live: production, code and failures | `genai_job_ready/12_llmops/chapter.md` | "Tools in this chapter" to "8. Interview questions with model answers" | `genai/notes/12_llmops.md` |
+| 82 | Fri 8 Oct 2027 | Chapter 12, running it live: quiz | `genai_job_ready/12_llmops/chapter.md` | "Conceptual" to "One-page revision" | `genai/notes/12_llmops.md` |
+| 83 | Thu 14 Oct 2027 | Extra: Is it worth building? Business case, users and value | not in the book: https://pair.withgoogle.com/guidebook | Cost and gain per request, adoption, and when not to use generative AI | `genai/notes/extra_topics.md` |
+| 84 | Fri 15 Oct 2027 | Extra: Labelling data and collecting human feedback | not in the book: https://huggingface.co/docs/hub/datasets-argilla | Guidelines, agreement between people, and feedback that trains | `genai/notes/extra_topics.md` |
+| 85 | Thu 21 Oct 2027 | Quiz and mock interview on level 3 | `genai_job_ready/INTERVIEWS.md` | You answer first, then feedback. Weak and not yet understood points first | `genai/notes/reviews.md` |
+| 86 | Fri 22 Oct 2027 | Chapter 10, fine-tuning: when to fine-tune, and how LoRA works | `genai_job_ready/10_fine_tuning/chapter.md` | "1. The business problem" to "2.6 QLoRA and quantization" | `genai/notes/10_fine_tuning.md` |
+| 87 | Thu 28 Oct 2027 | Chapter 10, fine-tuning: preferences, data, settings and memory | `genai_job_ready/10_fine_tuning/chapter.md` | "2.7 Preference tuning, RLHF, reinforcement tuning" to "4. Variations" | `genai/notes/10_fine_tuning.md` |
+| 88 | Fri 29 Oct 2027 | Chapter 10, fine-tuning: ways to fine-tune, from full to DPO | `genai_job_ready/10_fine_tuning/chapter.md` | "4.1 Full fine-tuning" to "4.8 DPO and its relatives" | `genai/notes/10_fine_tuning.md` |
+| 89 | Thu 4 Nov 2027 | Chapter 10, fine-tuning: reinforcement, distilling, merging and hosted tuning | `genai_job_ready/10_fine_tuning/chapter.md` | "4.9 RLHF" to "4.13 Hosted fine-tuning" | `genai/notes/10_fine_tuning.md` |
+| 90 | Fri 5 Nov 2027 | Chapter 10, fine-tuning: tools, serving, cost and LoRA by hand | `genai_job_ready/10_fine_tuning/chapter.md` | "Tools in this chapter" to "6.2 The same with libraries" | `genai/notes/10_fine_tuning.md` |
+| 91 | Thu 11 Nov 2027 | Chapter 10, fine-tuning: results, side effects and failures | `genai_job_ready/10_fine_tuning/chapter.md` | "6.3 Results on 400 test messages" to "8. Interview questions with model answers" | `genai/notes/10_fine_tuning.md` |
+| 92 | Fri 12 Nov 2027 | Chapter 10, fine-tuning: quiz | `genai_job_ready/10_fine_tuning/chapter.md` | "Conceptual" to "One-page revision" | `genai/notes/10_fine_tuning.md` |
+| 93 | Thu 18 Nov 2027 | Extra: Small models on a phone or laptop | not in the book: https://developers.google.com/edge/litert-lm/overview | Size, memory, speed, privacy, and what you lose | `genai/notes/extra_topics.md` |
+| 94 | Fri 19 Nov 2027 | Extra: Foundation models for forecasts and tables | not in the book: https://arxiv.org/html/2501.02945v4 | Chronos, TimesFM and TabPFN against the models you know | `genai/notes/extra_topics.md` |
+| 95 | Thu 25 Nov 2027 | Extra: Looking inside a model: what we can and cannot explain | not in the book: https://transformer-circuits.pub/2025/attribution-graphs/methods.html | What attention and features show, and what to tell a regulator | `genai/notes/extra_topics.md` |
+| 96 | Fri 26 Nov 2027 | Chapter 14, images, documents and speech: how a model sees an image or a page | `genai_job_ready/14_multimodal/chapter.md` | "1. The business problem" to "2.5 Documents are not just text" | `genai/notes/14_multimodal.md` |
+| 97 | Thu 2 Dec 2027 | Chapter 14, images, documents and speech: speech, voice agents and image generation | `genai_job_ready/14_multimodal/chapter.md` | "2.6 Speech to text" to "4. Variations and tools" | `genai/notes/14_multimodal.md` |
+| 98 | Fri 3 Dec 2027 | Chapter 14, images, documents and speech: tools, and asking a vision model | `genai_job_ready/14_multimodal/chapter.md` | "4.0 Tools in this chapter" to "4.2 Running a VLM yourself" | `genai/notes/14_multimodal.md` |
+| 99 | Thu 9 Dec 2027 | Chapter 14, images, documents and speech: reading documents, multimodal RAG and voice choices | `genai_job_ready/14_multimodal/chapter.md` | "4.3 Six ways to read a document" to "5. Production" | `genai/notes/14_multimodal.md` |
+| 100 | Fri 10 Dec 2027 | Chapter 14, images, documents and speech: production, cost, law and first results | `genai_job_ready/14_multimodal/chapter.md` | "5.1 A document pipeline" to "6.1 OCR against small VLMs (`ex01`)" | `genai/notes/14_multimodal.md` |
+| 101 | Thu 16 Dec 2027 | Chapter 14, images, documents and speech: results: tables, speech and images | `genai_job_ready/14_multimodal/chapter.md` | "6.2 Tables (`ex02`)" to "6.9 Text to image (`ex11`)" | `genai/notes/14_multimodal.md` |
+| 102 | Fri 17 Dec 2027 | Chapter 14, images, documents and speech: when it fails, and quiz | `genai_job_ready/14_multimodal/chapter.md` | "7. Failures and debugging" to "One-page revision" | `genai/notes/14_multimodal.md` |
+| 103 | Thu 23 Dec 2027 | Extra: Copyright, licences and proof of origin | not in the book: https://spec.c2pa.org/specifications/specifications/2.4/explainer/Explainer.html | Model and data licences, generated content, and content credentials | `genai/notes/extra_topics.md` |
+| 104 | Fri 24 Dec 2027 | Chapter 15, cloud: layers, names and ways to pay | `genai_job_ready/15_cloud/chapter.md` | "1. The business problem" to "4. Variations: the services, cloud by cloud" | `genai/notes/15_cloud.md` |
+| 105 | Thu 30 Dec 2027 | Chapter 15, cloud: tools, and Amazon Bedrock | `genai_job_ready/15_cloud/chapter.md` | "Tools in this chapter" to "4.1 Amazon Bedrock: models and APIs" | `genai/notes/15_cloud.md` |
+| 106 | Fri 31 Dec 2027 | Chapter 15, cloud: AWS: managed RAG, guardrails and compute | `genai_job_ready/15_cloud/chapter.md` | "4.2 Bedrock Knowledge Bases (managed RAG)" to "4.6 Compute: Lambda, ECS, EKS" | `genai/notes/15_cloud.md` |
+| 107 | Thu 6 Jan 2028 | Chapter 15, cloud: SageMaker, and Azure | `genai_job_ready/15_cloud/chapter.md` | "4.7 SageMaker AI (your own models)" to "4.11 Azure Machine Learning: deploy and maintain" | `genai/notes/15_cloud.md` |
+| 108 | Fri 7 Jan 2028 | Chapter 15, cloud: Azure extras, Google Cloud and Databricks | `genai_job_ready/15_cloud/chapter.md` | "4.12 Other Azure services you will hear" to "4.14 Databricks and PySpark for GenAI" | `genai/notes/15_cloud.md` |
+| 109 | Thu 13 Jan 2028 | Chapter 15, cloud: supporting services and a reference design | `genai_job_ready/15_cloud/chapter.md` | "4.15 Supporting services that come up in design interviews" to "5.6 Security and private networking" | `genai/notes/15_cloud.md` |
+| 110 | Fri 14 Jan 2028 | Chapter 15, cloud: data in India, setup as code, choosing a cloud | `genai_job_ready/15_cloud/chapter.md` | "5.7 Data residency in India" to "6. Code" | `genai/notes/15_cloud.md` |
+| 111 | Thu 20 Jan 2028 | Chapter 15, cloud: when it fails, and quiz | `genai_job_ready/15_cloud/chapter.md` | "7. Failures and debugging" to "One-page revision" | `genai/notes/15_cloud.md` |
+| 112 | Fri 21 Jan 2028 | Chapter 16, system design: the method and the six sums | `genai_job_ready/16_system_design/chapter.md` | "1. The business problem" to "2.5 The six sums" | `genai/notes/16_system_design.md` |
+| 113 | Thu 27 Jan 2028 | Chapter 16, system design: building blocks, and running the round | `genai_job_ready/16_system_design/chapter.md` | "2.6 Choosing the building blocks" to "Tools in this chapter" | `genai/notes/16_system_design.md` |
+| 114 | Fri 28 Jan 2028 | Chapter 16, system design: design: document questions with access control | `genai_job_ready/16_system_design/chapter.md` | "4.1 Enterprise document Q&A with access control" | `genai/notes/16_system_design.md` |
+| 115 | Thu 3 Feb 2028 | Chapter 16, system design: design: support agent and code assistant | `genai_job_ready/16_system_design/chapter.md` | "4.2 Customer support agent with actions" to "4.3 Code assistant" | `genai/notes/16_system_design.md` |
+| 116 | Fri 4 Feb 2028 | Chapter 16, system design: design: document extraction and text-to-SQL | `genai_job_ready/16_system_design/chapter.md` | "4.4 Document extraction pipeline" to "4.5 Text-to-SQL analytics" | `genai/notes/16_system_design.md` |
+| 117 | Thu 10 Feb 2028 | Chapter 16, system design: design: call summaries and a voice agent | `genai_job_ready/16_system_design/chapter.md` | "4.6 Meeting and call summarisation" to "4.7 Real-time voice agent" | `genai/notes/16_system_design.md` |
+| 118 | Fri 11 Feb 2028 | Chapter 16, system design: design: shared gateway and content moderation | `genai_job_ready/16_system_design/chapter.md` | "4.8 Multi-tenant LLM gateway" to "4.9 Content moderation" | `genai/notes/16_system_design.md` |
+| 119 | Thu 17 Feb 2028 | Chapter 16, system design: design: search, deep research and evaluation platform | `genai_job_ready/16_system_design/chapter.md` | "4.10 Search and recommendation with LLMs" to "4.12 Evaluation platform" | `genai/notes/16_system_design.md` |
+| 120 | Fri 18 Feb 2028 | Chapter 16, system design: production, failures and quiz | `genai_job_ready/16_system_design/chapter.md` | "5. Production" to "One-page revision" | `genai/notes/16_system_design.md` |
+| 121 | Thu 24 Feb 2028 | Chapter 17, getting the job: what the job posts ask, and which role to aim at | `genai_job_ready/17_career/chapter.md` | "1. The problem" to "2.4 How to read one post" | `genai/notes/17_career.md` |
+| 122 | Fri 25 Feb 2028 | Chapter 17, getting the job: the rounds, tokens and transformers again | `genai_job_ready/17_career/chapter.md` | "3. The interview rounds and how to prepare each" to "4.2 From TF-IDF to transformers" | `genai/notes/17_career.md` |
+| 123 | Thu 2 Mar 2028 | Chapter 17, getting the job: classification, leakage and statistics again | `genai_job_ready/17_career/chapter.md` | "4.3 Classification: which approach" to "4.8 Ten fast questions" | `genai/notes/17_career.md` |
+| 124 | Fri 3 Mar 2028 | Chapter 17, getting the job: coding practice and your stories | `genai_job_ready/17_career/chapter.md` | "5. Coding practice" to "6.3 Traps" | `genai/notes/17_career.md` |
+| 125 | Thu 9 Mar 2028 | Chapter 17, getting the job: study plan and a full mock interview | `genai_job_ready/17_career/chapter.md` | "7. Study plan" to "9. Resume and portfolio" | `genai/notes/17_career.md` |
+| 126 | Fri 10 Mar 2028 | Chapter 17, getting the job: CV, portfolio, gaps and questions to ask | `genai_job_ready/17_career/chapter.md` | "9.1 Resume" to "One-page revision" | `genai/notes/17_career.md` |
+| 127 | Thu 16 Mar 2028 | Repeat your weakest topics | the points still hard | You answer first, then feedback. Weak and not yet understood points first | `genai/notes/reviews.md` |
+| 128 | Fri 17 Mar 2028 | Capstone review | `genai_job_ready/capstone/capstone.md` | You answer first, then feedback. Weak and not yet understood points first | `genai/notes/reviews.md` |
+| 129 | Thu 23 Mar 2028 | Final mock interview | `genai_job_ready/INTERVIEWS.md` | You answer first, then feedback. Weak and not yet understood points first | `genai/notes/reviews.md` |
