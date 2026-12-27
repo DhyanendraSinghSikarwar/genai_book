@@ -1,0 +1,21 @@
+# Tested with Python 3.13 on CPU, 2026-12-26
+-r ../../05_rag/code/requirements.txt
+jinja2==3.1.6
+huggingface_hub==2.8.0
+pytest==9.2.0
+dspy==3.5.1
+langchain-core==1.9.6
+langgraph==1.3.6
+mem0ai==2.2.1
+mlflow-skinny==3.19.0
+SQLAlchemy==2.1.10
+alembic==1.20.1
+# other_providers.py (not run; TextGrad is not installed here: pip install textgrad)
+openai==3.76.1
+google-genai==3.12.0
+# hosted_registries.py (not run)
+langfuse==5.3.0
+langsmith==0.18.3
+# ex10_compression.py (not run here: tokenizer download blocked)
+llmlingua==0.2.2
+# promptfoo is a Node tool: npm install promptfoo@0.128.0

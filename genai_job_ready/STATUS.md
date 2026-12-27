@@ -9,7 +9,7 @@
 - [x] Chapter 6 evaluation, project P6, spoken version
 - [x] Separate review pass of chapter 6 (13 findings, fixed)
 - [x] Reader chose: write the whole book fresh, no stop per chapter (see WRITING_GUIDE.md)
-- [ ] Chapters 1-4 (1 and 2 done and reviewed)
+- [ ] Chapters 1-4 (1, 2, 3 done and reviewed)
 - [x] Chapters 7-9 (written and reviewed)
 - [ ] Chapters 10-12
 - [ ] Chapters 13-15 (15 done and reviewed)
