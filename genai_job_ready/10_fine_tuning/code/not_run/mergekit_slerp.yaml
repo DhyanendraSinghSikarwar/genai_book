@@ -1,0 +1,10 @@
+# NOT RUN. Merges two full fine-tunes of the same base. pip install mergekit==0.1.5 (separate environment)
+# mergekit-yaml mergekit_slerp.yaml ./merged
+models:
+  - model: your-org/finetune-a
+  - model: your-org/finetune-b
+merge_method: slerp
+base_model: your-org/finetune-a   # slerp takes two models, one of them marked as the base
+parameters:
+  t: 0.5                          # 0 = all base, 1 = all the other model
+dtype: bfloat16

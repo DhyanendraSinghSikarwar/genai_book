@@ -1,0 +1,23 @@
+# NOT RUN: needs a GPU. Key names checked against the schema files in axolotl 0.22.0.
+# pip install axolotl==0.22.0 (separate environment), then:  axolotl train axolotl_qlora.yaml
+base_model: HuggingFaceTB/SmolLM2-1.7B-Instruct
+
+load_in_4bit: true
+adapter: qlora
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_linear: true
+
+datasets:
+  - path: train.jsonl          # {"messages": [...]} per line
+    type: chat_template
+val_set_size: 0.05
+
+sequence_len: 2048
+micro_batch_size: 8
+gradient_accumulation_steps: 2
+num_epochs: 3
+learning_rate: 0.0002
+optimizer: adamw_bnb_8bit
+output_dir: ./out

@@ -1,0 +1,17 @@
+# Python 3.12 or newer (the chapter ran on 3.13). Install CPU or GPU torch as your machine needs.
+torch==2.16.0
+transformers==5.27.1
+tokenizers==0.23.3
+huggingface_hub==2.8.0
+datasets==5.2.0
+accelerate==1.16.0
+peft==0.22.0
+trl==1.20.0
+bitsandbytes==0.51.0
+safetensors==0.8.0
+scikit-learn==1.10.0
+numpy==2.5.5
+# only for ex16 (offline request checks)
+boto3==1.45.8
+openai==3.76.1
+google-genai==3.12.0
