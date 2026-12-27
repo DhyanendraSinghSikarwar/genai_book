@@ -1,0 +1,17 @@
+# NOT RUN. Scale on waiting requests, not CPU. Needs a metrics adapter (for example
+# Prometheus Adapter) that exposes the vLLM metric vllm:num_requests_waiting to Kubernetes
+# under the name below.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: { name: vllm }
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: vllm }
+  minReplicas: 2
+  maxReplicas: 8
+  metrics:
+    - type: Pods
+      pods:
+        metric: { name: vllm_num_requests_waiting }
+        target: { type: AverageValue, averageValue: "4" }   # example: tune by load test
+  behavior:
+    scaleDown: { stabilizationWindowSeconds: 600 }        # model loading is slow: shrink slowly

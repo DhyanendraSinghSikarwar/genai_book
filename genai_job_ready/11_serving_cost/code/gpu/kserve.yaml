@@ -1,0 +1,22 @@
+# NOT RUN (needs Kubernetes with KServe). Shape taken from the KServe website repository,
+# docs/getting-started/genai-first-llmisvc.md, read on 2026-12-27.
+apiVersion: serving.kserve.io/v1alpha1
+kind: LLMInferenceService
+metadata:
+  name: qwen-7b
+spec:
+  model:
+    uri: hf://Qwen/Qwen2.5-7B-Instruct
+    name: Qwen/Qwen2.5-7B-Instruct
+  replicas: 2
+  template:
+    containers:
+      - name: main
+        image: vllm/vllm-openai:v0.36.0   # tag seen on Docker Hub on 2026-12-27
+        resources:
+          limits:
+            nvidia.com/gpu: "1"
+            memory: 32Gi
+  router:
+    gateway: {}
+    route: {}

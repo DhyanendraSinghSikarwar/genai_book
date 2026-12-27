@@ -1,0 +1,4 @@
+# NOT RUN here (Ollama could not be installed). `ollama create support -f Modelfile`
+FROM ./SmolLM2-360M-Instruct-Q4_K_M.gguf
+PARAMETER num_ctx 4096
+SYSTEM "You are a short, polite support assistant."
