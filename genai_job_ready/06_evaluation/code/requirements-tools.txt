@@ -1,0 +1,6 @@
+# For tool_eval_libs.py only, in its own environment. Tested 2026-12-27.
+ragas==0.4.4
+rapidfuzz==3.14.7
+deepeval==4.3.7
+braintrust==0.59.0
+opik==2.5.16

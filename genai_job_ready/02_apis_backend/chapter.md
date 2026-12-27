@@ -411,11 +411,22 @@ def flask_extract():                     # sync: one worker thread is busy for t
         return jsonify(error="text is required"), 422        # you validate by hand
     return jsonify(chars=len(body["text"]))
 ```
-Django (**NOT RUN**): `async def` views exist, but run them under an ASGI server.
+Django: `async def` views exist, but run them under an ASGI server. `code/tool_django.py` has one async view, **run** with Django's test client (200 for good input, 422 for bad).
 
 **Servers:** `uvicorn app:app` runs one process; production uses several (`--workers`, or Gunicorn or Kubernetes replicas). Anything kept in memory (buckets, idempotency, breakers) is then **per process**.
 
 **Pydantic** validates input, output and tool arguments. **httpx** is the usual async HTTP client: reuse one client (connection pooling), set timeouts.
+
+**Demo front ends: Streamlit and Gradio.** Both build a web page from Python only. Choose **Streamlit** for internal apps and dashboards with several widgets (the whole script reruns on each interaction), **Gradio** for wrapping one function or a chat box around a model. Choose a real front end (React, Next.js) for a public product with its own login and design. Both files call `app.py`, so the API key stays on the server:
+```python
+demo = gr.Interface(fn=extract, inputs=gr.Textbox(lines=6, label="Receipt text"),
+                    outputs=gr.JSON(), title="Receipt reader")          # code/ui_gradio.py
+```
+`code/tool_ui_check.py` drove both without a browser against the running service (**run**). Neither page adds user login by itself here: do not publish it.
+
+**Load testing: Locust and k6.** Locust tests are Python (`code/locustfile.py`); k6 tests are JavaScript and can fail a CI run on a threshold (`code/loadtest_k6.js`). Both **run** for 20 s with 5 users against the service with the fake provider: about 24 requests a second, of which **95% were 429**, because the default limit is 1 request a second per client. k6 still passed its `p(95)<2000` threshold (p95 was 8 ms), since rejections are fast. Always put a threshold on the error rate as well, and read latency of successful calls separately.
+
+**A caller in Go** (job posts for gateway and platform roles name it): `code/client.go`, **run** against the service. The point to say in an interview: Go's default HTTP client has no timeout.
 
 ### 4.6 API styles between services
 | Style | Use | Not |
@@ -446,6 +457,14 @@ gRPC describes the service in a `.proto` file (`code/extract.proto`). `code/tool
 LiteLLM with a fallback (`code/tool_libraries.py`, **run against the fake vendor**; an injected 529 was answered by the backup):
 ```python
     router = Router(model_list=deployments, fallbacks=[{"primary": ["backup"]}], num_retries=0)
+```
+Hosted gateways are mostly a change of base URL and key in the OpenAI SDK (**NOT RUN**; check the vendor's page, since Portkey and Helicone list more than one host):
+```python
+OpenAI(base_url="https://openrouter.ai/api/v1", api_key=KEY)          # model: "vendor/model"
+OpenAI(base_url="https://api.portkey.ai/v1", api_key=MODEL_KEY,
+       default_headers={"x-portkey-api-key": PORTKEY_KEY, "x-portkey-provider": "openai"})
+OpenAI(base_url="https://oai.helicone.ai/v1", api_key=MODEL_KEY,      # older proxy style
+       default_headers={"Helicone-Auth": f"Bearer {HELICONE_KEY}"})
 ```
 OpenRouter, Portkey, Helicone and the cloud gateways are **NOT RUN**. A gateway holds all your keys: pin its version and protect it like a password store.
 
@@ -515,7 +534,9 @@ Temporal (`code/tool_temporal.py`, **NOT RUN**: no server): the model call is an
 | OpenAI Batch | Cheap bulk | `openai_batch_lines` | Input file built; not submitted |
 | FastAPI, Uvicorn, Pydantic, httpx | Service | `app.py` | Run |
 | Flask, WebSocket | Alternatives | `tool_web.py` | Run |
-| Django | Full-stack web | none | NOT RUN |
+| Django | Full-stack web | `tool_django.py` | Run |
+| Streamlit, Gradio | Demo front ends | `ui_streamlit.py`, `ui_gradio.py` | Run (`tool_ui_check.py`) |
+| Go | Service caller | `client.go` | Run |
 | gRPC, Protocol Buffers | Internal APIs | `tool_grpc.py` | Run |
 | Instructor, LiteLLM, tenacity | Libraries | `tool_libraries.py` | Run (fake vendor) |
 | Redis | Shared limits and keys | `tool_redis.py` | Run |
@@ -524,10 +545,11 @@ Temporal (`code/tool_temporal.py`, **NOT RUN**: no server): the model call is an
 | Temporal | Durable workflows | `tool_temporal.py` | Import only |
 | SQLite | Demo idempotency | `store.py` | Run |
 | PyJWT (JWT, OAuth tokens) | Verify callers | `tool_auth.py` | Run |
-| Locust, k6 | Load testing: simulate many users, read p95 and errors | project milestone 8 | NOT RUN |
+| Locust, k6 | Load testing: simulate many users, read p95 and errors | `locustfile.py`, `loadtest_k6.js` | Run |
 | Docker, Kubernetes | Package and run replicas | chapter 12 | Not here |
 | Postgres | Durable records | chapter 5 uses it | Not used here |
-| OpenRouter, Portkey, Helicone, API gateways, secret managers | Gateways, keys | none | NOT RUN |
+| OpenRouter, Portkey, Helicone | Hosted gateways | snippet in 4.7 | NOT RUN |
+| API gateways, secret managers | Edge and keys | chapters 12, 15 | NOT RUN here |
 
 ## 5. Production
 
@@ -819,4 +841,3 @@ Build the key from model, parameters, system prompt, input **and** tenant.
 | [Stripe: idempotent requests](https://docs.stripe.com/api/idempotent_requests) | search result only |
 | OpenRouter, Portkey, Helicone, Django, cloud gateways, constrained decoding tools, Locust, k6 | not opened; general description |
 | PyJWT 2.15.1 | installed package, example run |
-| Reader's books: `production_llm/` chapters 4 and 22 (error taxonomy, cached-token difference, breaker rules, stream fallback rule, health checks). Ideas rewritten and code written new; their run results not reused. `LLM-Engineering-Book/` 2.2 and 2.3 consulted | files read in part |

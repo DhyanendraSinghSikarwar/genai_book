@@ -1173,7 +1173,7 @@ Limits of the estimator:
 
 **C1. Why do metrics come before architecture?** They decide the design: a 1% error tolerance adds human review; a 300 ms limit removes reranking by LLM.
 
-**C2. RAG, fine-tuning or long context?** RAG for changing or permissioned knowledge; fine-tuning for behaviour and format; long context for a few documents used together ([chapter 10](../10_fine_tuning/chapter.md)).
+**C2. RAG, fine-tuning or long context?** RAG for changing or permissioned knowledge; fine-tuning for behaviour and format; long context for a few documents used together ([chapter 5](../05_rag/chapter.md), 4.17; [chapter 10](../10_fine_tuning/chapter.md), 2.3).
 
 **C3. When is an agent wrong?** When the steps are known, latency is tight, or a wrong action is costly and cannot be checked.
 
@@ -1249,6 +1249,5 @@ Use the twelve designs. Practise these variations without looking:
 | OCR price of USD 1.50 per 1,000 pages ([chapter 14](../14_multimodal/chapter.md)) | Design 4.4 | **search only** |
 | Image tokens for an A4 page ([chapter 14](../14_multimodal/chapter.md)) | Design 4.4 | taken from chapter 14 |
 | Chapters 2 to 15 of this book | pgvector filtering and versions, agent, cascade and security points | see their source lists |
-| `LLM-Engineering-Book/` 10.1 and `production_llm/` 26 | listed in the plan | not reused; written new |
 
 The twelve designs and their assumptions are my own teaching examples. No company is claimed to build them this way, and none was built or load tested here.

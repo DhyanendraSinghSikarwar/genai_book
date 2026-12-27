@@ -301,7 +301,7 @@ Video models apply the same idea to a stack of frames. The hard parts are keepin
 **Things that have changed** (this area moves fast; check before you design):
 - OpenAI's Sora video API shut down on 24 September 2026, and DALL-E on 12 May 2026 (OpenAI deprecations page).
 - On Bedrock, Amazon Nova Canvas, Nova Reel and the first Nova Sonic have reached end of life; Nova 2 Sonic and 2.5 Sonic are listed. Several Stability image models are legacy from 9 November 2026, with end of life on 9 May 2027 (AWS lifecycle page).
-- OpenAI lists several older audio models for shutdown in early 2027, including `whisper-1` and `tts-1`. The open Whisper models are not affected.
+- OpenAI lists several older audio models for shutdown in early 2027, including `tts-1` (6 January 2027) and `whisper-1` (26 February 2027). The open Whisper models are not affected.
 
 ### 4.1 Asking a hosted VLM
 - **What:** send image or PDF blocks with a question; ask for JSON that fits a schema.
@@ -818,7 +818,7 @@ Times are from the first run; a rerun on a loaded machine gave the same similari
 
 ## 10. Sources
 
-How checked: **opened** (page read on 26 or 27 December 2026), **search only** (seen in search results), **not opened** (from memory or the reader's books; check before you rely on it).
+How checked: **opened** (page read on 26 or 27 December 2026), **search only** (seen in search results), **not opened** (from memory or earlier notes; check before you rely on it).
 
 | Source | Used for | How |
 |---|---|---|
@@ -836,5 +836,3 @@ How checked: **opened** (page read on 26 or 27 December 2026), **search only** (
 | Hugging Face model cards and API, PyPI | licences and versions | opened |
 | Installed packages (LiveKit 1.9.7, Pipecat 1.19.0, openai 3.76.1, Azure and Google SDKs) | API names | checked in code |
 | Papers: [CLIP](https://arxiv.org/abs/2103.00020), [ColPali](https://arxiv.org/abs/2407.01449), [Whisper](https://arxiv.org/abs/2212.04356), [DDPM](https://arxiv.org/abs/2006.11239), [latent diffusion](https://arxiv.org/abs/2112.10752), [classifier-free guidance](https://arxiv.org/abs/2207.12598) | theory | not opened |
-
-**Reused from the reader's books:** the explanations of CLIP, the VLM encoder-projector design, spectrograms, the voice pipeline and diffusion draw on `LLM-Engineering-Book/7 Multimodal & Generative Media/` (7.1 to 7.4), and the confidence-routing idea on `production_llm/17-multimodal-extraction-pipelines.md`. The text and code here are new; no results were carried over. Some statements there are out of date (model list and library examples), so they were not copied.

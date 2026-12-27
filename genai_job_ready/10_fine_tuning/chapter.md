@@ -724,5 +724,3 @@ Answer hints: 2, the loss also rewards predicting the question; 5, the pairs now
 | Papers: [LoRA](https://huggingface.co/papers/2106.09685), [QLoRA](https://huggingface.co/papers/2305.14314), [InstructGPT (RLHF)](https://huggingface.co/papers/2203.02155), [distillation](https://huggingface.co/papers/1503.02531), [DPO](https://huggingface.co/papers/2305.18290), [GRPO (DeepSeekMath)](https://huggingface.co/papers/2402.03300), [DoRA](https://huggingface.co/papers/2402.09353), [VeRA](https://huggingface.co/papers/2310.11454) | paper pages on Hugging Face; full texts not re-read |
 | [banking77 dataset](https://huggingface.co/datasets/PolyAI/banking77), [SmolLM2-135M-Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct) | downloaded and used |
 | Job and interview evidence: [../SKILLS.md](../SKILLS.md), [../INTERVIEWS.md](../INTERVIEWS.md) | see those files |
-
-Reused material: ideas and structure from `LLM-Engineering-Book/` chapter 6 (files 6.1 to 6.5), rewritten and corrected. Its OpenAI fine-tuning example and `PPOTrainer` sketch no longer work and are not repeated.

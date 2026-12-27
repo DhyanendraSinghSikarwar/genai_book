@@ -23,3 +23,6 @@ python ex02_retrieval.py
 - Models download from Hugging Face on first run (several GB). The local model is small and often wrong on purpose-built hard cases; that is useful for learning failures.
 - `RAG_LLM=claude` switches `models.llm` to Claude (not tested).
 - `ex07` needs Postgres. It builds with `RAG_ADMIN_DSN` and searches with `RAG_APP_DSN`. It drops the table `chunks` and creates the role `rag_app` with a demo password, so use a scratch database.
+
+## Hosted reranker and graph database (added 2026-12-27)
+`tool_cohere_neo4j.py` (`requirements-tools.txt`): the Cohere call ran against a fake server; Neo4j **not run**.

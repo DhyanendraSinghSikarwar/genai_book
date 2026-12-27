@@ -225,6 +225,13 @@ flowchart LR
 | Decoder (GPT-like) | Predict the next token | Earlier tokens only | Generation |
 | Encoder-decoder (T5-like) | Map input text to output text | Both, then earlier | Translation, summarising |
 
+#### TensorFlow, Keras, JAX
+(Some ML posts still name them; most GenAI work uses PyTorch.) TensorFlow is Google's framework with mature serving and mobile tools; Keras is its high-level API and can also run on JAX or PyTorch; JAX is NumPy with automatic gradients and compilation, popular for large training on TPUs. `code/frameworks_compare.py` (**run**, CPU) took one gradient step of logistic regression both ways and got the same weights, 0.2188 and 0.2188, bias 0:
+```python
+grads = jax.jit(jax.grad(loss))(params)          # JAX: you write the loss
+model.fit(X, y, batch_size=4, epochs=1)           # Keras: you describe the model
+```
+
 ### 4.3 Classification: which approach
 | Situation | Start with |
 |---|---|
@@ -285,6 +292,8 @@ Fixes for variance: more data, regularisation, a simpler model, early stopping, 
 | GenAI: synthetic test data | A question written from a chunk reuses its words, so retrieval looks easier than it is |
 
 A run worth remembering (`ml_demos.py`): 100 rows, 5,000 random features, random labels. Choosing 20 features on all data before cross-validation gave **0.88** accuracy. Choosing them inside each fold gave **0.49**. The labels were random, so the true accuracy is 0.5; only the second number is honest (both are means of 10 seeds).
+
+**Feature store** (asked in some ML platform interviews): one place that computes and serves features, so training and serving use the same values. Its key job is the **point-in-time join**: each training row sees only values known at that moment. `code/feature_point_in_time.py` (**run**, pandas `merge_asof`) gives `[0, 2]`; joining the latest value gives `[7, 7]`, which is leakage. Feast is a common open feature store (**NOT RUN**). Choose one when several models share features or serving must match training; skip it for a single RAG app.
 
 ### 4.7 Evaluation statistics
 Say a new prompt passes 40 of 50 cases and the old one 36. From `ml_demos.py`:
@@ -628,4 +637,4 @@ Companies often give no reason. Do not build a theory from one rejection; look f
 
 The Greenhouse board names used: anthropic, databricks, gitlab, mongodb, twilio, scaleai, togetherai, affirm, instacart, pagerduty, celonis, gleanwork, sigmoid, commerceiq, zscaler, purestorage, figma, reddit, stripe, cloudflare.
 
-The refresher in section 4 is standard textbook material written for this book; no paper was opened for it. Numbers in it come from `ml_demos.py`. Tests compare TF-IDF, precision, recall, F1, ROC AUC, nDCG, the Wilson interval and McNemar with installed libraries. Interview advice, mock answers, the study plan and hours are my judgement. No text or code was reused from the two older books.
+The refresher in section 4 is standard textbook material written for this book; no paper was opened for it. Numbers in it come from `ml_demos.py`. Tests compare TF-IDF, precision, recall, F1, ROC AUC, nDCG, the Wilson interval and McNemar with installed libraries. Interview advice, mock answers, the study plan and hours are my judgement.

@@ -1,0 +1,7 @@
+# For iac/ and ex16 only (separate environment is fine). Tested 2026-12-27.
+aws-cdk-lib==2.279.0
+constructs==10.8.1
+cfn-lint==1.64.0
+azure-functions==2.4.0
+pytest==9.2.0
+# Bicep CLI 0.50.24 (a single binary from github.com/Azure/bicep releases); node for CDK

@@ -164,7 +164,7 @@ Separate the parts.
 - **Trade-off:** more parts to label and maintain, but failures point to a cause.
 - **Example:** chapter 5: recall@3 was 1.0 while answers changed with the prompt, so the fault was in generation.
 
-Libraries such as **Ragas** provide ready metrics (`pip install ragas`; now at github.com/vibrantlabsai/ragas). Their API changed in 0.4 (for example `evaluate()` is deprecated), so pin the version. We did not run Ragas in this chapter.
+Libraries such as **Ragas** provide ready metrics (`pip install ragas`; now at github.com/vibrantlabsai/ragas). Their API changed in 0.4 (for example `evaluate()` is deprecated), so pin the version. We ran only two of its code metrics (4.11), not its judge metrics.
 
 ### 4.7 Agent evaluation
 - **What to score:** final state (did the ticket get created, once, correctly?), trajectory (right tools and arguments, no forbidden action), cost and steps.
@@ -221,6 +221,28 @@ A first-step test would have called the laptop task fine. The VPN task scored 4 
 - **What:** shared tests that compare models.
 - **Use:** to shortlist models. **Do not use** to decide: they are not your task, and test data can leak into training.
 
+### 4.11 Evaluation libraries
+| Library | What | Choose when |
+|---|---|---|
+| **Ragas** | Metrics for RAG and agents | You want ready faithfulness and context metrics |
+| **DeepEval** | pytest-style test cases and metrics | Evals should look like unit tests |
+| **Braintrust** | Hosted experiments with datasets and scorers | A team compares runs in a UI |
+| **Opik** | Open tracing and eval platform from Comet | You want a self-hostable option |
+| **TruLens** | Feedback functions over traces | A job post or existing code names it (no example here) |
+| **promptfoo** | YAML comparisons and red-team scans | No code wanted (chapter 3) |
+| **LangSmith, Langfuse, Phoenix, MLflow** | Traces plus evals | Chapter 12 |
+
+`code/tool_eval_libs.py` scored the same two answers with four libraries, **run** with code metrics only:
+
+| Answer against the expected fact | DeepEval custom metric | Ragas exact match | Ragas string similarity | Opik contains |
+|---|---|---|---|---|
+| Right ("24 days") | 1.0 | 0.0 | 0.44 | 1.0 |
+| Wrong (30, not 60 days) | 0.0 | 0.0 | 0.43 | 0.0 |
+
+The Braintrust run (local, `no_send_logs=True`) gave a mean of 0.5. **Lesson:** a ready metric can be the wrong metric. Whole-answer exact match and string similarity cannot tell these two apart; a check for the fact can. LLM-judge metrics in all four need a model and were **NOT RUN**.
+
+These libraries send usage data by default. The script opts out for DeepEval, Ragas and Opik with environment variables; check each one before using real data.
+
 ## 5. Production
 
 ```mermaid
@@ -241,6 +263,19 @@ flowchart TB
 - **Security:** golden sets and traces hold real data. Mask personal data, limit access, set retention.
 - **Tracing:** OpenTelemetry has GenAI semantic conventions for spans and metrics, kept in their own repository; check stability before depending on names.
 - **Provider eval products change.** OpenAI's Evals API and dashboard were listed to shut down on 30 November 2026, with Promptfoo named as replacement. Keep cases and graders in your own repository.
+
+## Tools in this chapter
+| Tool | What it is | Choose it when | Practical |
+|---|---|---|---|
+| pytest | Test runner for the fast layer and gate | Always | `test_eval.py`: run |
+| scikit-learn, SciPy | Reference metrics and statistics | Check your own metric code | `ex02`, `ex05`: run |
+| GitHub Actions | CI workflow | Gate merges | `eval.yml`: parsed, NOT RUN |
+| sentence-transformers, Transformers | Local models under test and judge | No paid API | `ex04`, `ex06`, `run_suite.py`: run |
+| Ragas, DeepEval, Braintrust, Opik | Evaluation libraries | See 4.11 | `tool_eval_libs.py`: run, code metrics only |
+| TruLens | Feedback functions | See 4.11 | no example |
+| Google ADK eval | Agent trajectory and response criteria | ADK agents | named in 4.7, no example here |
+| OpenTelemetry, LangSmith, Langfuse, Phoenix, MLflow | Traces and hosted evals | Production | chapter 12 |
+| promptfoo | Comparison and red-team tool | Prompt comparisons | chapters 3, 13 |
 
 ## 6. Code
 Pinned in [code/requirements.txt](code/requirements.txt). The model-based examples reuse chapter 5's small local models.
@@ -396,5 +431,3 @@ Check the number of cases and the interval; compare case by case; read what brok
 | [LangSmith evaluation concepts](https://docs.langchain.com/langsmith/evaluation-concepts) | opened |
 | Statistics (McNemar, bootstrap, sample size, SRM) | standard methods; code checked against SciPy where noted |
 | Job and interview evidence: [../SKILLS.md](../SKILLS.md), [../INTERVIEWS.md](../INTERVIEWS.md) | see those files |
-
-Related old material: `production_llm/` chapter 18 (worth reading for dataset sampling) and `LLM-Engineering-Book/` 4.5 (its Ragas code is out of date).

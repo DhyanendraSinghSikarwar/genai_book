@@ -31,3 +31,9 @@ python tool_celery.py
 | OpenAI batch upload | **NOT RUN** (only the input file is built) |
 
 The fake vendor's shapes were written from documentation and SDK types. It cannot show how real services behave.
+
+## Front ends, load tests, Django, Go (added 2026-12-27)
+Install `requirements.txt` and `requirements-ui.txt`. Start `LLM_PROVIDERS=fake APP_KEYS=dev-key:dev uvicorn app:app`, then:
+`python tool_ui_check.py` (Streamlit and Gradio), `python tool_django.py` (no server needed), `go run client.go`,
+`locust -f locustfile.py --headless -u 5 -r 5 -t 20s -H http://127.0.0.1:8000`, `k6 run loadtest_k6.js`. All run.
+Most load-test requests get 429: the default rate limit is 1 request a second per client.

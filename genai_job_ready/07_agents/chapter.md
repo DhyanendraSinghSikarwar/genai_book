@@ -366,6 +366,18 @@ Agents that analyse data write code. Treat it as hostile. `sandbox.py` (run as r
 
 The first three rows look like protection; the last three undo it. The secret and network escapes work because the code runs as the same user (here root). So a subprocess with limits is **not a sandbox**. It also does not limit the number of processes or the size of the output. Use a container with no network, read-only disk and a non-root user (`Dockerfile.sandbox`, NOT RUN), a microVM (Firecracker), gVisor, or a hosted sandbox. Browser and computer-use agents are chapter 9.
 
+### 4.14 AI coding tools (Claude Code, Cursor, GitHub Copilot, Codex)
+- **What:** agents that read your repository, edit files and run commands. Job posts name them; some interviews let you use them.
+- **Choose:** by where you work. **Copilot** inside many editors and GitHub, **Cursor** as an editor built around it, **Claude Code** and **Codex** in the terminal and CI.
+- **Use:** tests, refactors, explaining unfamiliar code, small well-specified tasks. **Do not use:** without reviewing the diff, or with production secrets in reach.
+- **What to say in an interview:** you write the project rules in a file the tool reads (`CLAUDE.md`, `AGENTS.md`), give small tasks with a check it can run (tests), limit which commands it may run, and you own every line you merge.
+
+A non-interactive run for CI (**NOT RUN**: it calls a paid model; flags checked with `claude --help`):
+```bash
+claude -p "Fix the failing test in tests/. Do not change the tests." \
+  --allowedTools "Read,Edit,Bash(pytest:*)" --output-format json
+```
+
 ## 5. Tools in this chapter
 
 | Tool | What it is | Choose it when | Practical |
@@ -384,6 +396,8 @@ The first three rows look like protection; the last three undo it. The secret an
 | Microsoft Agent Framework | Successor to AutoGen and Semantic Kernel | New Microsoft stack projects | same: run, scripted |
 | LlamaIndex agents, LangChain `create_agent` | Agents inside those ecosystems | Already using them | chapter 8 |
 | Mem0 | Memory layer: store, search, per user | You want memory as a library | `tool_mem0.py`: run, without LLM extraction |
+| Zep (hosted), Letta client | Memory service; stateful agent API | You want memory run for you | `tool_hosted_memory.py`: run against a fake server; live NOT RUN |
+| Claude Code, Cursor, Copilot, Codex | AI coding tools | Daily development | 4.14, NOT RUN |
 | Graphiti (Zep's open library) | Memory as a graph of facts with time | Facts change and you must know when | below, NOT RUN (needs a graph database and a model) |
 | Letta (was MemGPT) | A stateful agent harness whose agents rewrite their own memory; its old API server is retired | You want the whole agent with memory built in | below, NOT RUN |
 | LangMem | Memory tools on LangGraph's store | Already on LangGraph | below, run with a fake model |
@@ -424,6 +438,15 @@ await graphiti.close()
 ```
 
 **Letta** (NOT RUN; commands from its README): `npm install -g @letta-ai/letta-code`, then `letta` for the terminal app or `letta server` to host agents.
+
+**Zep and the Letta client** (`code/tool_hosted_memory.py`; **run against a fake server only**, so it proves the request shapes of `zep-cloud` 4.2.0 and `letta-client` 1.12.1, nothing about their behaviour). Zep: you add chat messages to a thread and ask for a context block to put in your prompt. Older Zep tutorials use different method names: version 4 addresses users and threads by UUID. Letta: you create an agent with memory blocks it can edit, then send it messages.
+
+```python
+user = client.user.create(user_id="C1")
+thread = client.thread.create(user_uuid=user.uuid_)
+client.thread.add_messages(thread.uuid_, messages=[AddMessage(role="user", content="I moved to Mysuru.")])
+client.thread.get_context(thread.uuid_).context
+```
 
 **Claude Managed Agents** (NOT RUN; beta). Anthropic runs the loop and the sandbox. `always_ask` makes each built-in tool call wait for your confirmation:
 
@@ -726,5 +749,3 @@ In a disposable container or microVM: no network, no secrets, non-root, read-onl
 | [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) | search result only (host blocked) |
 | ReAct (arXiv 2210.03629), Reflexion (arXiv 2303.11366) | not opened (arxiv.org blocked); from background knowledge |
 | Job and interview evidence: [../SKILLS.md](../SKILLS.md), [../INTERVIEWS.md](../INTERVIEWS.md) | see those files |
-
-Reused ideas, rewritten and re-run: `production_llm/` chapters 13 to 15 (stop reasons, state, loop guards, when not to use multi-agent) and `LLM-Engineering-Book/` 5.1 and 5.4 (loop, planning styles, memory types). Their code was not copied: several APIs there are outdated (see [../GAPS.md](../GAPS.md)).

@@ -19,3 +19,13 @@ def langsmith_push_and_pull():
     client.push_prompt("intent-router", object=ChatPromptTemplate.from_messages(
         [("system", "You route support messages."), ("human", "{message}")]))
     return client.pull_prompt("intent-router")
+
+
+def promptlayer_fetch_and_run(message):
+    """PromptLayer (needs PROMPTLAYER_API_KEY and a model key). Names checked in promptlayer 1.5.17."""
+    from promptlayer import PromptLayer
+    client = PromptLayer()
+    template = client.templates.get("intent-router", {"label": "prod"})        # fetch only
+    reply = client.run(prompt_name="intent-router", prompt_release_label="prod",
+                       input_variables={"message": message})                   # fetch, call, log
+    return template, reply

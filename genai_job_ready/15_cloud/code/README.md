@@ -34,3 +34,8 @@ terraform test          # mocked provider: nothing is created
 | `terraform test` with mocks | Your rules hold in the configuration | That the provider will accept it at apply time |
 
 Account IDs, ARNs, hosts and image names are placeholders. Prices in `ex06` are made-up examples.
+
+## Added 2026-12-27
+In a separate environment with `requirements-iac.txt` (CDK also needs Node):
+`cfn-lint iac/cloudformation.yaml`, `pytest iac/test_iac.py` (2 passed), `bicep build iac/main.bicep`, `python ex16_azure_function.py`.
+Nothing was deployed. `warehouse_search.sql` was **not run**.

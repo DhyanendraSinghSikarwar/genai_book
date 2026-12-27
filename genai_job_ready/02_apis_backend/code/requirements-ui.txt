@@ -1,0 +1,6 @@
+# For ui_streamlit.py, ui_gradio.py, tool_ui_check.py, tool_django.py, locustfile.py. Tested 2026-12-27.
+# Install with requirements.txt. k6 1.8.3 and Go 1.27.5 are separate binaries.
+streamlit==1.69.0
+gradio==6.34.0
+django==6.1.4
+locust==2.48.0

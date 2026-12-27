@@ -29,3 +29,6 @@ Ran on 2026-12-27 on CPU, Python 3.13. No model or paid API call. `scan_jobs.py`
 | `logreg.py` | Logistic regression in NumPy | 20 min |
 
 `ml_demos.py` produces the numbers in the chapter. `make_stubs.py` never overwrites your practice files; delete one to start again.
+
+## Added 2026-12-27
+`frameworks_compare.py` (Keras and JAX) and `feature_point_in_time.py`, with `requirements-frameworks.txt`. Run.

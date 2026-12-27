@@ -1,0 +1,3 @@
+# For tool_hosted_memory.py only, in its own environment. Tested 2026-12-27.
+zep-cloud==4.2.0
+letta-client==1.12.1

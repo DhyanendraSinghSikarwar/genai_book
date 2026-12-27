@@ -24,3 +24,7 @@ lmdeploy serve api_server internlm/internlm2_5-7b-chat --server-name 127.0.0.1 -
 # It has no API key here and --net=host exposes it on every interface: private network only.
 docker run --gpus=1 --rm --net=host -v "${PWD}/model_repository:/models" \
   nvcr.io/nvidia/tritonserver:26.12-py3 tritonserver --model-repository=/models
+
+# TGI (huggingface/text-generation-inference README). Maintenance mode: existing deployments only.
+docker run --gpus all --shm-size 1g -p 127.0.0.1:8080:80 -v "$PWD/data:/data" \
+  ghcr.io/huggingface/text-generation-inference:3.3.5 --model-id Qwen/Qwen2.5-7B-Instruct

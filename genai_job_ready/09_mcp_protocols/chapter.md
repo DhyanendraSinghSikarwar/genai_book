@@ -856,5 +856,3 @@ All checked on 26 December 2026.
 **From general knowledge, not checked against a source:** the names E2B, Modal and Daytona.
 
 **Not opened:** the websites of A2A, Agent Skills, AG-UI, ACP and AP2 (blocked by this machine's network; GitHub copies used). RFC texts (cited as the MCP specification cites them). gVisor and Firecracker.
-
-**Reused from earlier material in this repository:** `LLM-Engineering-Book/5 Agents & MCP/5.3_Model_Context_Protocol_MCP.md` (the integration-count argument, role table ideas, MCP vs function calling); `production_llm/12-tool-use-and-the-model-context-protocol.md` (tool descriptions as prompts, narrow schemas, identity on every tool). Their protocol details were outdated and were replaced.

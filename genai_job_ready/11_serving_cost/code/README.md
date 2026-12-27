@@ -31,3 +31,6 @@ Ran on 2026-12-27, Python 3.13, 4 CPU cores shared with other jobs (load 5 to 12
 
 - Models from Hugging Face: SmolLM2 135M and 360M Instruct, Qwen2.5-1.5B-Instruct, bge-small-en-v1.5.
 - `run_experiments.sh` uses ports 8081 and 8082 on 127.0.0.1 and stops only the servers it started.
+
+## Added 2026-12-27
+`gpu/quantize_llmcompressor.py` and the TGI command in `gpu/other_engines.sh`: **not run** (need a GPU).

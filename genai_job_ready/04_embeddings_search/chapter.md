@@ -807,5 +807,3 @@ def top_k(query, docs, k):
 | Cloud service points in 4.3: [chapter 15](../15_cloud/chapter.md) and its sources | see that chapter |
 | [ColBERTv2 paper](https://arxiv.org/abs/2112.01488) | search summary only |
 | Papers: [HNSW](https://arxiv.org/abs/1603.09320), [Matryoshka](https://arxiv.org/abs/2205.13147), [SPLADE](https://arxiv.org/abs/2107.05720), [ColBERT](https://arxiv.org/abs/2004.12832), Product quantization (Jégou et al., 2011), BM25 (Robertson and Zaragoza, 2009), Text recovery from embeddings ([Morris et al.](https://arxiv.org/abs/2310.06816)) | not opened |
-
-Reused from the reader's books, adapted and checked: analogies and the store-choosing points from `LLM-Engineering-Book/4.1 Embeddings & vector search/`; content-hash ingestion, delete path, frequency-based header removal and metadata ideas from `production_llm/` chapters 8 and 9. Their benchmark figures were not carried over.

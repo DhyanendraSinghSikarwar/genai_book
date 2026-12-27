@@ -248,16 +248,16 @@ The result depends mostly on **measured throughput, utilisation and operations c
 | **vLLM** | Widely used open engine: paged attention, continuous batching, prefix caching, LoRA, OpenAI-style server | Default for GPU self-hosting | `gpu/vllm_serve.sh`, NOT RUN |
 | **SGLang** | Open engine with a radix-tree prefix cache, strong structured output and large-MoE support | Heavy prefix reuse, agent traffic; compare with vLLM on your load | `gpu/other_engines.sh`, NOT RUN |
 | **TensorRT LLM** | NVIDIA's optimised engine | NVIDIA only, you want the last bit of speed and accept more setup | same, NOT RUN |
-| **TGI** | Hugging Face's server, **now in maintenance mode** (only minor fixes) | Only to keep an existing deployment; new work: vLLM or SGLang | none |
+| **TGI** | Hugging Face's server, **now in maintenance mode** (only minor fixes) | Only to keep an existing deployment; new work: vLLM or SGLang | `gpu/other_engines.sh`, NOT RUN |
 | **llama.cpp** | C++ engine for GGUF, CPU and GPU, with `llama-server` | Laptop, edge, CPU, tight packaging | built and run |
 | **Ollama** | One-command local model manager and server | Developer machines, demos, small internal use. Parallel requests per model default to 1 except on Apple's MLX | `gpu/ollama.sh`, NOT RUN |
-| **LMDeploy** | Engine from the InternLM team (TurboMind) | You use its supported models and it wins your benchmark | NOT RUN |
-| **Triton** | NVIDIA general inference server for many model types and frameworks; can host TensorRT LLM | A company serves vision, tabular and LLM models on one platform | NOT RUN |
+| **LMDeploy** | Engine from the InternLM team (TurboMind) | You use its supported models and it wins your benchmark | `gpu/other_engines.sh`, NOT RUN |
+| **Triton** | NVIDIA general inference server for many model types and frameworks; can host TensorRT LLM | A company serves vision, tabular and LLM models on one platform | `gpu/other_engines.sh`, NOT RUN |
 | **NVIDIA Dynamo** | Coordinates vLLM, SGLang or TensorRT LLM across nodes: KV-aware routing, disaggregation | Large multi-node fleets | not tried |
 | **Ray Serve** (`ray.serve.llm`) | Python serving framework with autoscaling and multi-model apps, on vLLM | Ray users, Python pipelines of several models | `gpu/ray_serve_app.py`, NOT RUN |
 | **KServe** | Model serving on Kubernetes; `LLMInferenceService` with vLLM and llm-d | Kubernetes platform teams | `gpu/kserve.yaml`, NOT RUN |
 | **LiteLLM, cloud AI gateways** | One entry point: keys, budgets, fallback, routing, logs | Several models or teams; see [chapter 2](../02_apis_backend/chapter.md) | `gateway.py` (own tiny version), run |
-| **LLM Compressor, GPTQModel** | Make quantized checkpoints | Before serving a quantized model | NOT RUN |
+| **LLM Compressor, GPTQModel** | Make quantized checkpoints | Before serving a quantized model | `gpu/quantize_llmcompressor.py` (LLM Compressor), NOT RUN: needs a GPU; GPTQModel: no example |
 | **vllm bench serve, GuideLLM, Locust, k6** | Load testing | Capacity planning; also your own script | `loadtest.py`, run |
 
 Versions on PyPI on 27 December 2026: vllm 0.36.0, sglang 1.0.1, tensorrt-llm 1.3.0, lmdeploy 0.18.0, ray 2.61.0, kserve 0.21.0, litellm 1.115.1. These move fast: pin and recheck.
@@ -511,5 +511,3 @@ Read on 27 December 2026.
 | [Orca (continuous batching)](https://www.usenix.org/conference/osdi22/presentation/yu) | **not opened**; described from background knowledge |
 
 Advice on when to choose a tool or format (for example "often slower to serve" or "usual first step"), and descriptions of paged attention or parallelism beyond the sources above, are background knowledge and were not measured here.
-
-Reused: ideas and some interview themes from `LLM-Engineering-Book/9 MLOps & LLMOps/9.2_Serving_and_Inference_Optimization.md` and `production_llm/21-cost-and-latency-engineering.md`. Text and code here are new. Not carried over: the old vLLM launch flags, the INT4 fit table and all cost or quality figures from those files.

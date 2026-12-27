@@ -17,3 +17,6 @@ Status on 2026-12-26:
 - Run: everything above, `tool_frameworks.py`, `tool_crew_autogen.py`, `tool_mem0.py` (all SDK demos use scripted fake models).
 - NOT RUN: any real Claude, OpenAI or Gemini call; `--live` modes; `Dockerfile.sandbox`; PostgreSQL checkpointer; Mem0 with LLM extraction.
 - `results.json` holds the local model measurements (one greedy run each). Other hardware or versions may differ.
+
+## Hosted memory clients (added 2026-12-27)
+`tool_hosted_memory.py` (`requirements-hosted-memory.txt`): Zep and Letta clients against a fake server. **Not run** live.

@@ -14,10 +14,10 @@
 - [x] Chapters 10-12 (written and reviewed)
 - [x] Chapters 13-15 (written and reviewed)
 - [x] Chapters 16-17 and capstone (written and reviewed)
-- [ ] Tool coverage check against JOBS.md, SKILLS.md, INTERVIEWS.md (add TOOLS.md); include chapters 5 and 6
-  - Known gaps to close: CloudFormation, CDK, Bicep (not taught in 15)
-- [ ] Final consistency pass
-- [ ] Assemble single BOOK.md
+- [x] Tool coverage check against JOBS.md, SKILLS.md, INTERVIEWS.md (TOOLS.md); chapters 5 and 6 included
+  - CloudFormation, CDK and Bicep are now in chapter 15 (5.8)
+- [x] Final consistency pass
+- [x] Assemble single BOOK.md (python genai_job_ready/build_book.py)
 
 ## Notes for the next session
 - Working branch: claude/upbeat-keller-k9bwl4
@@ -25,4 +25,3 @@
 - No Anthropic API key in cloud sessions: Claude code is marked not run.
 - Local Postgres needs pgvector 0.8+ built from source (Ubuntu package is 0.6.0).
 - Not allowed there: medium.com, jointaro.com, Workday job sites, many company career sites.
-- Chapter 5 must fix or avoid old-book bugs W1-W3 in GAPS.md.

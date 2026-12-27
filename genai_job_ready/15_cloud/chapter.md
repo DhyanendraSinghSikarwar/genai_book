@@ -141,6 +141,9 @@ Every cloud sells these same boxes under different names. Learn the boxes once.
 | ECS, EKS | Long-running containers; Kubernetes skills | A single small function | ex14 |
 | SQS, Step Functions, DynamoDB, Secrets Manager | Queues, workflows, chat history, secrets (4.15) | A single synchronous call | ex15 |
 | Terraform | Any real environment | A one-hour experiment | terraform/ |
+| CloudFormation, CDK | AWS-only infrastructure as code (5.8) | Several clouds | iac/: linted and synthesised, NOT DEPLOYED |
+| Bicep | Azure-only infrastructure as code (5.8) | Several clouds | iac/main.bicep: compiled, NOT DEPLOYED |
+| Snowflake Cortex Search, BigQuery vector search | Data already in the warehouse (4.16) | Tight latency user apps | NOT RUN |
 | AgentCore (AWS) | Hosting agents with memory, identity and tools | A single model call | NOT RUN: chapter 8, 4.14 |
 | S3, API Gateway | Store documents; a public or private HTTP front door | Answers longer than the gateway timeout on an HTTP API | NOT RUN: 4.6, 4.8; ex04 handles the gateway event |
 | Foundry Agent Service | A managed agent host on Azure | Plain RAG with no actions | NOT RUN: 4.12 |
@@ -425,6 +428,12 @@ Two traps the example guards against. A scoring endpoint does not know the end u
 | Key Vault | Secrets you cannot replace with identity |
 | Azure Monitor | `AzureOpenAIRequests` (split by status code), time to response, token counts, PTU utilisation (at 100% you get 429) |
 
+An HTTP function in the Python v2 model (`code/ex16_azure_function.py`, handler **run offline**, not deployed). Choose Functions for short, spiky work; Container Apps for long requests or your own container.
+```python
+@app.route(route="ask", methods=["POST"], auth_level=func.AuthLevel.FUNCTION)
+def ask(req: func.HttpRequest) -> func.HttpResponse:
+```
+
 **Roles:** Foundry User, Foundry Project Manager, Foundry Owner, Foundry Account Owner (older names started "Azure AI"). For only calling Azure OpenAI, the v1 API page names "Cognitive Services OpenAI User". For Foundry project work use the Foundry roles; the RBAC page says not to assign other "Cognitive Services" roles there.
 
 ### 4.13 Google Cloud
@@ -551,6 +560,22 @@ The two rules interviewers look for in a queue worker: a message can arrive twic
     return {"batchItemFailures": failed}
 ```
 
+### 4.16 Search inside a data warehouse: Snowflake and BigQuery
+Job posts name both. Choose warehouse search when the documents and their permissions already live there and volume of queries is modest; choose a search service or vector database for a user-facing app with tight latency.
+
+| | Snowflake | BigQuery |
+|---|---|---|
+| Search | Cortex Search: a managed hybrid search service over a table | `VECTOR_SEARCH` over an embedding column, with an optional vector index |
+| Filter | Only on declared `ATTRIBUTES` columns | SQL, plus the warehouse's access controls |
+
+`code/warehouse_search.sql`, **NOT RUN** (no accounts; syntax from search results, check the reference):
+```sql
+CREATE OR REPLACE CORTEX SEARCH SERVICE policy_search
+  ON chunk_text ATTRIBUTES department
+  WAREHOUSE = app_wh TARGET_LAG = '1 hour'
+  AS SELECT chunk_text, department, source FROM policy_chunks;
+```
+
 ## 5. Production
 
 ### 5.1 Reference architecture (AWS version)
@@ -637,7 +662,7 @@ So on Azure, "stay in India" with a new model may be impossible or expensive. Sa
 
 ### 5.8 Infrastructure as code (Terraform)
 
-You write resources; `plan` shows changes; `apply` makes them; **state** records what exists. Keep state in a locked, encrypted remote store: it can contain secrets. Use modules and one set of variables per environment. Other choices: CloudFormation or CDK (AWS), Bicep (Azure).
+You write resources; `plan` shows changes; `apply` makes them; **state** records what exists. Keep state in a locked, encrypted remote store: it can contain secrets. Use modules and one set of variables per environment. The clouds' own tools are below.
 
 ```hcl
 resource "azurerm_cognitive_account" "foundry" {
@@ -657,6 +682,37 @@ resource "azurerm_cognitive_account" "foundry" {
 `terraform/` has one folder per cloud. AWS: endpoint with its own policy, guardrail, call logs, an S3 Vectors index. Azure: Foundry and Search with private endpoints, DNS zones linked to the network, and an app identity with two roles. Google: a service account with narrow roles and a Model Armor template. They are teaching samples, not a full deployment (no app, no login, one subnet).
 
 Each passed `validate` and a `terraform test` with a mocked provider. When the Azure test was tried with keys turned on, it failed with "API keys must be off". So rules like this can run in CI (the automatic checks on every change).
+
+**CloudFormation, AWS CDK and Bicep.** Interviewers expect you to read them and say when you would use each.
+
+| Tool | What it is | Choose it when | State |
+|---|---|---|---|
+| **CloudFormation** | AWS's own templates in YAML or JSON | AWS only, plain declarative files, a company standard | Kept by AWS as a **stack**; a failed update rolls back by default |
+| **AWS CDK** | Python, TypeScript and others that generate CloudFormation | AWS only, developers want loops, functions and tests | Same stacks |
+| **Bicep** | Azure's language, compiled to ARM JSON | Azure only | Azure holds it; no state file |
+| **Terraform** | One language for many providers | Several clouds or other services | A state file you must protect |
+
+`code/iac/cloudformation.yaml` (excerpt): a private documents bucket that survives stack deletion, and an app role for one model.
+```yaml
+  Docs:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain          # deleting the stack keeps the documents
+```
+The same in CDK (`iac/cdk_app.py`). `grant_read` writes the least-privilege S3 policy for you:
+```python
+role = iam.Role(self, "AppRole", assumed_by=iam.ServicePrincipal("lambda.amazonaws.com"))
+docs.grant_read(role)
+```
+Bicep (`iac/main.bicep`):
+```bicep
+  properties: {
+    disableLocalAuth: true            // Entra ID only, no keys
+    publicNetworkAccess: 'Disabled'
+  }
+```
+**Run offline on 27 December 2026:** `cfn-lint` passed on the template and on the CDK output, `pytest iac/test_iac.py` passed 2 tests, and `bicep build` compiled the file. **NOT DEPLOYED:** none of this proves AWS or Azure will accept it. Commands with an account: `aws cloudformation deploy --template-file cloudformation.yaml --stack-name rag --capabilities CAPABILITY_IAM`; `cdk diff` then `cdk deploy`; `az deployment group what-if -g <group> -f main.bicep`, then `create`. Read the preview first: some changes **replace** a resource.
+
+**Drift** (someone edits a resource by hand) is a common interview question: CloudFormation has drift detection, Terraform shows it in `plan`, Bicep users run `what-if`.
 
 ### 5.9 Choosing between clouds
 
@@ -692,6 +748,9 @@ Multi-cloud doubles identity, network, monitoring and testing work. Do it for a 
 | `ex14_containers.py`, `k8s.yaml` | ECS, EKS | Run offline |
 | `ex15_aws_app_services.py` | SQS, DynamoDB, Secrets Manager, Step Functions | Run offline (Stubber) |
 | `terraform/` | AWS, Azure, Google | validate + mocked test |
+| `iac/` | CloudFormation, CDK, Bicep | cfn-lint, 2 tests, bicep build |
+| `ex16_azure_function.py` | Azure Functions handler | Run offline |
+| `warehouse_search.sql` | Snowflake, BigQuery | NOT RUN |
 
 `test_examples.py` runs every example and tests the protection rules: **23 passed** (about 4 minutes, mostly Spark and MLflow). Setup is in `code/README.md`.
 

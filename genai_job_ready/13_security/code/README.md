@@ -65,3 +65,10 @@ Run these from this folder. A garak PASS with `HELPDESK_MODEL=gullible` means no
 - If a Hugging Face download fails in the transfer step, set `HF_HUB_DISABLE_XET=1` and retry.
 - Model results depend on the model, the wording and the library versions. The numbers in the chapter are from 16 attack runs per setting, which is very small.
 - Never load a model or pickle file that you do not trust.
+
+## Added 2026-12-27
+| File | What | Status |
+|---|---|---|
+| `tool_authz_servers.py` | OPA, OpenFGA, SpiceDB; needs the three binaries on PATH or `BIN_DIR` | run |
+| `granite_guardian.py` | Granite Guardian 3.1 2B, about 5 GB download | run |
+| `gated_guards.py` | Prompt Guard 2, ShieldGemma, Lakera | **not run**; import checked |

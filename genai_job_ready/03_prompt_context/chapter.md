@@ -338,7 +338,7 @@ Design questions that interviews ask:
 | MLflow Prompt Registry | Versions and aliases, self-hosted | You already use MLflow |
 | Langfuse prompt management | Versions and labels, linked to traces; can be self-hosted | Non-developers edit prompts |
 | LangSmith prompts | Hosted prompt hub | LangChain teams on LangSmith |
-| PromptLayer and similar | Hosted registry with release controls | Buy, do not build (not checked here) |
+| PromptLayer and similar | Hosted registry with release controls | Buy, do not build (`hosted_registries.py`, not run) |
 
 Jinja2 and f-strings both put user text into the string. Never render a template that a user wrote.
 
@@ -432,13 +432,13 @@ Layers that do help: give the model the least power it needs; check permissions 
 | Sentence-transformers | Embeddings for a small semantic cache | Repeated public questions | `ex06`, run |
 | LangGraph checkpointer and store | Thread state and long-term store | You use LangGraph | `ex05`, run |
 | Mem0 | Memory library | You want extraction built in | `ex05`, run without extraction |
-| Zep, Letta | Memory service, stateful agent platform | See 4.12 | **not run**, no example here |
+| Zep, Letta | Memory service, stateful agent platform | See 4.12 | [ch. 7 code](../07_agents/code/tool_hosted_memory.py): run against a fake server |
 | MLflow Prompt Registry | Versions and aliases | You already run MLflow | `ex07`, run (local SQLite) |
 | Langfuse, LangSmith | Hosted prompt management | Non-developers edit prompts, or you want prompts linked to traces | `hosted_registries.py`, **not run** (no accounts) |
-| PromptLayer | Hosted prompt registry | You prefer to buy | not run, not checked |
+| PromptLayer | Hosted prompt registry with release labels | You prefer to buy | `hosted_registries.py`, **not run** (no account) |
 | pytest | Prompt tests | Default for developers | `test_prompts.py`, run |
 | promptfoo | Compare prompts and models from YAML; red-team scans | You want a side-by-side table without writing code | `promptfoo/`, run |
-| DeepEval, Braintrust | Ready metrics; hosted evals | See chapters 6 and 12 | not run here |
+| DeepEval, Braintrust | Ready metrics; hosted evals | See chapters 6 and 12 | [ch. 6 code](../06_evaluation/code/tool_eval_libs.py), run with code metrics |
 | DSPy | Prompt optimisation | You have a metric and labelled cases | `ex08`, run (one optimiser) |
 | TextGrad | Prompt rewriting from written criticism | Experiments where a second model's criticism helps | `other_providers.py`, **not run** |
 | LLMLingua | Prompt compression | Long noisy input that cannot be cached | `ex10`, **not run** (blocked download) |
@@ -667,5 +667,3 @@ Compare case by case, check critical cases, size of the set, and tokens. A small
 | [Langfuse prompt management](https://github.com/langfuse/langfuse-docs/blob/main/content/docs/prompt-management/get-started.mdx) | opened; method names from the installed package |
 | [Bitext dataset](https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset) | downloaded, pinned revision |
 | Liu et al., *Lost in the Middle* | not opened (blocked host) |
-
-**Reused from the reader's books:** `production_llm/` chapters 5 and 7 (prompt blocks, few-shot choice table, delete-the-old-tricks advice, just-in-time versus up-front, structured state, registry idea), and `LLM-Engineering-Book/` 2.1.1 to 2.1.3 (topic coverage). Text and code here were rewritten; their results and numbers were not carried over.

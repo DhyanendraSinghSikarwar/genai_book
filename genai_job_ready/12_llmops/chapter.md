@@ -841,5 +841,3 @@ New index beside the old, dual write, backfill, shadow compare on real queries a
 | Prometheus, Grafana, Docker, Kubernetes, Helm behaviour not listed above | run here or general knowledge; official sites were not reachable |
 | PSI rule of thumb | common industry habit; no single source |
 | Job evidence: [../SKILLS.md](../SKILLS.md) | see that file |
-
-Reused and rewritten from the reader's books: `production_llm/` chapters 19 (span design, hashed users), 23 (canary rules set in advance, index migration phases, non-root image), 24 (two failure axes, feedback into evals); `LLM-Engineering-Book/` 9.3 (drift measures). Code here was written and run fresh.

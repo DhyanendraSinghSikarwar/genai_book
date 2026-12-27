@@ -724,5 +724,3 @@ What the table does **not** show:
 | [LM Studio server](https://lmstudio.ai/docs/developer/openai-compat), [OpenRouter quickstart](https://openrouter.ai/docs/quickstart) | search result only |
 | TRL, PEFT, Unsloth, Arena, Artificial Analysis | not opened |
 | Job and interview evidence: [../SKILLS.md](../SKILLS.md), [../INTERVIEWS.md](../INTERVIEWS.md) | see those files |
-
-Reused material: topic coverage was checked against the reader's `LLM-Engineering-Book/1 LLM Foundations & Internals/` (1.1 to 1.4). The text, code and results here are newly written; its model lists are out of date.

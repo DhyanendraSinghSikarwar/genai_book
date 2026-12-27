@@ -124,6 +124,10 @@ Start with hybrid plus rerank. Add others only when your evaluation shows the fa
 - **Use:** right chunk is in the top 50 but not the top 5. **Do not use:** tight latency budget and ranking is already good.
 - **Trade-off:** better precision; time grows with number of candidates.
 - **Example:** `rerank(query, fused[:10], k)`.
+- **Hosted reranker** (Cohere and others): no model to run, but your text leaves your network and you pay per call. `code/tool_cohere_neo4j.py` (**run against a fake server**, live NOT RUN; model name `rerank-v5.0-pro` from the SDK and search results):
+```python
+out = client.rerank(model="rerank-v5.0-pro", query=query, documents=chunks, top_n=k)
+```
 
 ### 4.4 Query rewriting
 - **What:** turn "and the limit there?" into a standalone query using chat history.
@@ -170,6 +174,13 @@ Start with hybrid plus rerank. Add others only when your evaluation shows the fa
 - **Trade-off:** extraction is costly, errors spread, the graph must be updated. Microsoft's GraphRAG project now says it is largely in maintenance mode, so learn the idea, not only the library.
 - **Permissions:** keep the source group on every fact and filter **before** walking the graph.
 - **Example:** `neighbourhood(graph, "SEC-4012")` gives: VPN Service raises SEC-4012; Platform Team owns VPN Service; Asha manages Platform Team.
+- **Graph database (Neo4j, query language Cypher):** choose it when the graph is large, shared and updated often; keep NetworkX (in memory) for small ones. Same tool file, **NOT RUN** (no server):
+```cypher
+MATCH (a:Entity {name: $name})-[r:REL*1..2]-(b:Entity)
+WHERE all(x IN r WHERE x.group IN $groups)      // permission filter inside the walk
+RETURN [x IN r | [startNode(x).name, x.verb, endNode(x).name]] AS facts
+LIMIT 20
+```
 
 ### 4.12 Corrective RAG (CRAG)
 - **What:** grade retrieved chunks; if weak, rewrite, search elsewhere, or abstain.
@@ -288,6 +299,23 @@ Measure each stage: embed, search, rerank, time to first token, total. Stream th
 - **Data leaks:** permissions, caches, logs.
 - **Poisoned documents:** control who can add to the index.
 - **PII** (personal data): mask in logs, define retention, support deletion (also from the index).
+
+## Tools in this chapter
+| Tool | What it is | Choose it when | Practical |
+|---|---|---|---|
+| sentence-transformers | Embedding and cross-encoder reranker | Local models | `ex02`, `ex04`: run |
+| Transformers, PyTorch | Small local LLM | No paid API | `ex03`, `ex05`: run |
+| rank-bm25 | Keyword ranking | Small corpus in Python | `ex02`: run |
+| NetworkX | Graph in memory | Small graph RAG | `ex06`: run |
+| SQLite | Text-to-SQL demo | Learning | `ex06`: run |
+| PostgreSQL + pgvector, psycopg | Hybrid search with row-level security | Already on Postgres | `ex07`: run |
+| Claude API (citations, caching, tools) | Hosted generation | You build on Claude | `ex08`: import checked, NOT RUN |
+| Cohere Rerank | Hosted reranker | No reranker to operate | `tool_cohere_neo4j.py`: run against a fake server |
+| Neo4j (Cypher) | Graph database | Large shared graph | `tool_cohere_neo4j.py`: NOT RUN |
+| Microsoft GraphRAG library | Graph extraction and community summaries | Study the idea; largely maintenance | no example |
+| Qdrant, Milvus, Weaviate, Pinecone, OpenSearch, Elasticsearch | Vector and search stores | See 5.2 | chapter 4 |
+| LangChain, LlamaIndex, Haystack | RAG frameworks | See chapter 8 | chapter 8 |
+| Ragas | RAG metrics | See chapter 6 | chapter 6 |
 
 ## 6. Code
 
@@ -489,5 +517,3 @@ Partition by product and time, hybrid with filters, compressed vectors with resc
 | Reciprocal Rank Fusion: Cormack, Clarke, Buettcher, SIGIR 2009 | citation seen in search results |
 | [ColBERT](https://arxiv.org/abs/2004.12832) | not opened |
 | Interview and job evidence: [../INTERVIEWS.md](../INTERVIEWS.md), [../SKILLS.md](../SKILLS.md) | see those files |
-
-Old books used for checking: `production_llm/` chapters 8 to 11 and `LLM-Engineering-Book/` phase 4. Text here is newly written.
