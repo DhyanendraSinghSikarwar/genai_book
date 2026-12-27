@@ -1,0 +1,17 @@
+# Separate environment for ex09 and ex10 (tested 2026-12-26)
+numpy==2.5.5
+pyarrow==27.0.0
+huggingface_hub==2.8.0
+PyStemmer==3.2.1
+qdrant-client==1.21.0
+chromadb==1.5.9
+lancedb==0.42.1
+pymilvus[milvus-lite]==3.0.7
+milvus-lite==3.2.2
+weaviate-client==4.25.1
+hnswlib==0.8.0
+bm25s==0.3.17
+pymupdf==2.3
+pypdf==7.4.2
+# only for trying ex11 (NOT RUN): openai==3.76.1 cohere==7.4.0 voyageai==0.6.1 google-genai==3.12.0
+# pinecone==11.1.0 elasticsearch==9.6.2

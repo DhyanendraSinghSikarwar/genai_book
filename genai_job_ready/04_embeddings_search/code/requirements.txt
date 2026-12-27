@@ -1,0 +1,13 @@
+# Tested on CPU (4 cores), Python 3.13, 2026-12-26
+numpy==2.5.5
+torch==2.16.0
+transformers==5.27.1
+sentence-transformers==6.3.0
+faiss-cpu==1.16.1
+pyarrow==27.0.0
+PyStemmer==3.2.1
+huggingface_hub==2.8.0
+scikit-learn==1.10.0
+psycopg[binary]==3.3.11
+pgvector==0.5.1
+# Server side for ex06/ex07: PostgreSQL 16 with the pgvector extension (tested 0.8.7)

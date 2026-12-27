@@ -1,0 +1,11 @@
+# Separate environment for ex12 (tested 2026-12-27)
+numpy==2.5.5
+pyarrow==27.0.0
+huggingface_hub==2.8.0
+scann==1.4.2
+unstructured==0.27.40
+pyvespa==1.2.13
+boto3==1.45.8
+# only for reading or trying ex13 (NOT RUN):
+# redis==8.2.1 pymongo==4.20.3 turbopuffer==3.5.1 pylate==1.6.0 ragatouille==0.0.9.post2
+# llama_cloud==2.21.0 azure-ai-documentintelligence==1.0.2 apache-airflow-task-sdk==1.4.1
