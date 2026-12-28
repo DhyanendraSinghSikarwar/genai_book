@@ -10,9 +10,11 @@
 
 LIST is cases, interviews, interviews2 or genai. Several points in one option: separate them with ";".
 Add --date 2027-01-31 to any command to act as if it were that day.
+Add --learner NAME when the private notes have more than one learner. Each has a folder of their own.
 
 The lists beside this file are the plan and hold nothing about the learner. Progress, history and notes go
-only into a private repository, which this script finds by its file named .tutor-notes.
+only into a private repository, which this script finds by its file named .tutor-notes. That file names the
+learners, one on each line. With no name in it, there is one learner and no folder for them.
 """
 import argparse, datetime as D, os, re, subprocess, sys
 
@@ -49,8 +51,30 @@ NO_NOTES = ("NO PRIVATE NOTES: the private notes repository isn't open in this s
             "Teach anyway, and at the end show them the full record to keep.")
 
 
+def learners():
+    return [x.strip() for x in read(os.path.join(NOTES, MARKER)).split("\n") if x.strip() and not x.startswith("#")] if NOTES else []
+
+
+WHO = ""  # the learner of this session, as named in the private notes
+
+
+def who(name):
+    """Never guesses: one learner's notes must not land in another's folder."""
+    global WHO
+    names = learners()
+    if not names:
+        return
+    ask = f"ASK FIRST, before anything else: \"Are you {' or '.join(names)}?\" Then run this again with --learner NAME."
+    if not name:
+        sys.exit(ask)
+    hit = [n for n in names if n.lower() == name.strip().lower()]
+    if not hit:
+        sys.exit(f"No learner called {name} here. " + ask)
+    WHO = hit[0]
+
+
 def place(lst, name):
-    return os.path.join(NOTES, LISTS[lst][1], name)
+    return os.path.join(NOTES, LISTS[lst][1], WHO, name)
 
 
 def today(a):
@@ -107,7 +131,12 @@ class Plan:
         self.path = place(name, LISTS[name][2]) if NOTES else None
         self.days = [WD.index(x) for x in re.search(r"^Days: (.+)$", text, re.M).group(1).split(", ")]
         self.start = min(parse(r[1]) for r in self.table(text))
-        self.rows = self.table(read(self.path) if NOTES and os.path.exists(self.path) else text)
+        self.new = not (NOTES and os.path.exists(self.path))
+        self.rows = self.table(text if self.new else read(self.path))
+        if WHO:  # the plan names a notes file; each learner has their own
+            top = LISTS[name][1] + "/"
+            for r in self.rows:
+                r[5] = r[5].replace(f"{top}{WHO}/", top).replace(top, f"{top}{WHO}/")
 
     @staticmethod
     def table(text):
@@ -211,6 +240,8 @@ def sync():
 
 def cmd_start(a):
     print(sync() if NOTES else NO_NOTES)
+    if WHO:
+        print(f"Learner: {WHO}. Read and write only this learner's folder, {LISTS[a.list][1]}/{WHO}.")
     plan, day = Plan(a.list), today(a)
     n = plan.next()
     print(f"Today in India: {show(day)}")
@@ -224,7 +255,7 @@ def cmd_start(a):
         held = any(r[7].startswith(show(day)) for r in plan.rows)
         plan.replan(day + D.timedelta(held))
         plan.save()
-        print(f"\nBEHIND: {len(late)} planned session(s) did not happen. I moved every open session. Tell the learner, "
+        print(f"\nFIRST CLASS: this learner starts today, so the dates of the plan start today. The last session is on {plan.rows[-1][1]}." if plan.new else f"\nBEHIND: {len(late)} planned session(s) did not happen. I moved every open session. Tell the learner, "
               f"and that the last one is now on {plan.rows[-1][1]}.")
     print("\nNEXT")
     tell(plan, n)
@@ -352,6 +383,7 @@ def main():
         s = sub.add_parser(name)
         s.set_defaults(fn=fn)
         s.add_argument("--date")
+        s.add_argument("--learner", default="")
         for n in names:
             s.add_argument(n)
         return s
@@ -370,6 +402,8 @@ def main():
     s.add_argument("--topic")
     add("save", cmd_save, "message")
     a = p.parse_args()
+    if a.cmd != "save":
+        who(a.learner)
     a.fn(a)
 
 
